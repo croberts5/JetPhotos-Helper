@@ -7,16 +7,15 @@ html, body {
 body {
   margin: 0;
   padding: 24px;
-  background: #1a1a1a;
-  color: #f0f0f0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
 }
 
-h1 { font-size: 22px; margin: 0 0 4px; }
-.subtitle { font-size: 13px; color: #888; margin: 0 0 24px; }
+h1.jp-heading { font-size: 16px; margin: 0 0 14px; }
+.subtitle { font-size: 13px; color: var(--muted-foreground); margin: 0 0 24px; }
 
 #options-bar {
   margin-bottom: 16px;
@@ -28,8 +27,8 @@ h1 { font-size: 22px; margin: 0 0 4px; }
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
-  color: #aaa;
+  font-size: 14px;
+  color: var(--foreground-soft);
   cursor: pointer;
   user-select: none;
 }
@@ -38,7 +37,7 @@ h1 { font-size: 22px; margin: 0 0 4px; }
   width: 15px;
   height: 15px;
   cursor: pointer;
-  accent-color: #2a6edd;
+  accent-color: var(--primary);
 }
 
 .tooltip-icon {
@@ -48,8 +47,8 @@ h1 { font-size: 22px; margin: 0 0 4px; }
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background: #555;
-  color: #fff;
+  background: var(--muted-foreground);
+  color: var(--card);
   font-size: 10px;
   font-weight: 700;
   cursor: default;
@@ -63,13 +62,14 @@ h1 { font-size: 22px; margin: 0 0 4px; }
   top: calc(100% + 8px);
   left: 50%;
   transform: translateX(-50%);
-  background: #2a2a2a;
-  border: 1px solid #444;
-  color: #f0f0f0;
-  font-size: 12px;
+  background: var(--popover);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 13px;
   font-weight: 400;
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-box);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
   width: 280px;
   white-space: normal;
   line-height: 1.5;
@@ -84,11 +84,12 @@ h1 { font-size: 22px; margin: 0 0 4px; }
 }
 
 #dropzone {
-  border: 2px dashed #444;
-  border-radius: 10px;
+  border: 2px dashed var(--border-medium);
+  border-radius: var(--radius-box);
+  background: var(--card);
   text-align: center;
   cursor: pointer;
-  color: #888;
+  color: var(--muted-foreground);
   font-size: 14px;
   transition: border-color 0.15s, color 0.15s;
   flex: 1;
@@ -98,10 +99,11 @@ h1 { font-size: 22px; margin: 0 0 4px; }
   justify-content: center;
 }
 #dropzone.drag-over {
-  border-color: #4a9eff;
-  color: #4a9eff;
+  border-color: var(--link);
+  color: var(--link);
+  background: var(--info-subtle);
 }
-#dropzone:hover { border-color: #666; color: #ccc; }
+#dropzone:hover { border-color: var(--link); color: var(--link); }
 
 #preview-area {
   display: none;
@@ -153,12 +155,11 @@ body.full-size .preview-wrap {
 }
 
 button {
-  padding: 9px 20px;
-  border-radius: 6px;
-  border: none;
   cursor: pointer;
-  font-size: 13px;
-  font-weight: 500;
+}
+
+.actions .jp-btn {
+  min-width: 96px;
 }
 
 #resetBtn {
@@ -167,60 +168,24 @@ button {
   right: -16px;
   width: 32px;
   height: 32px;
+  border: none;
   border-radius: 50%;
-  background: rgba(254, 254, 254, 0.5);
-  color: #fff;
+  background: var(--inverse);
+  color: var(--inverse-foreground);
   font-size: 16px;
   padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  /* Hidden until the image itself is hovered (.img-box wraps just the image;
+     .preview-wrap fills the whole area around it). pointer-events keeps the
+     invisible button from catching clicks; it stays focusable by keyboard. */
   opacity: 0;
-  transition: opacity 0.15s, background 0.15s;
+  pointer-events: none;
+  transition: opacity 0.15s;
 }
-#resetBtn:hover { background: rgba(0, 0, 0, 0.8); }
-.preview-wrap:hover #resetBtn { opacity: 1; }
-#resetBtn:focus-visible { opacity: 1; outline: 2px solid #4a9eff; outline-offset: 2px; }
-
-#centeringBtn {
-  background: #333;
-  color: #ccc;
-}
-#centeringBtn:hover { background: #444; }
-#centeringBtn.active {
-  background: #2a7a3b;
-  color: #fff;
-}
-
-#equalizeBtn {
-  background: #333;
-  color: #ccc;
-}
-#equalizeBtn:hover { background: #444; }
-#equalizeBtn.active {
-  background: #2a7a3b;
-  color: #fff;
-}
-
-#horizonBtn {
-  background: #333;
-  color: #ccc;
-}
-#horizonBtn:hover { background: #444; }
-#horizonBtn.active {
-  background: #2a7a3b;
-  color: #fff;
-}
-
-#histogramBtn {
-  background: #333;
-  color: #ccc;
-}
-#histogramBtn:hover { background: #444; }
-#histogramBtn.active {
-  background: #2a7a3b;
-  color: #fff;
-}
+.img-box:hover #resetBtn { opacity: 1; pointer-events: auto; }
+#resetBtn:focus-visible { opacity: 1; pointer-events: auto; outline: 2px solid var(--ring); outline-offset: 2px; }
 
 #magnifier-canvas {
   display: none;
@@ -243,8 +208,8 @@ button {
 }
 
 #status {
-  font-size: 12px;
-  color: #888;
+  font-size: 13px;
+  color: var(--muted-foreground);
 }
 
 /* Visibility state, toggled from offline.ts instead of writing inline styles.

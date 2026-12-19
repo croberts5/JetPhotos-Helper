@@ -1,5 +1,8 @@
 import browser from 'webextension-polyfill';
 import { loadLocale, initDomI18n } from '../i18n';
+import { initTheme } from '../shared/theme';
+
+initTheme();
 
 (async () => {
     const stored = await browser.storage.local.get('jpHelper.locale');

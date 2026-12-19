@@ -1,65 +1,93 @@
 /* JetPhotos Helper — content script styles
-   Injected into the JetPhotos upload page alongside jp.js.
-   All selectors use the .jph- namespace to avoid conflicts
-   with JetPhotos' own stylesheets. */
+   Injected into the upload page alongside jp.js. Every colour comes from the
+   site's own design tokens (--card, --link, --border-control, ...), so the
+   injected UI follows jetphotos.com's light/dark theme automatically. The
+   fallbacks are the light-theme values, used only if the site renames a token.
+   All selectors use the .jph- namespace. */
 
 .jph-panel {
-  margin-bottom: 12px;
-  padding: 8px 12px;
-  background: #f0f4ff;
-  border-left: 3px solid #2a6edd;
-  border-radius: 2px;
-  font-size: 13px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: var(--info-subtle, #e8f5ff);
+  border: 1px solid var(--border, #d5d5d5);
+  border-left: 3px solid var(--link, #116eb6);
+  border-radius: 3px;
+  color: var(--foreground, #2e2e2e);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Placed right after the site's Auto-Fill result card. The card ends with a
+   24px bottom margin (mb-content-sm); pull up to sit 8px under it and take
+   over the 24px gap before the next section. */
+.jph-panel--below-result {
+  margin-top: -16px;
+  margin-bottom: 24px;
 }
 
 .jph-panel__link {
-  color: #2a6edd;
+  color: var(--link, #116eb6);
+  font-weight: 500;
   text-decoration: none;
 }
 
 .jph-panel__link:hover {
+  color: var(--link-hover, #0d5a96);
   text-decoration: underline;
 }
 
 .jph-panel__date {
-  color: #444;
+  color: var(--muted-foreground, #6b6b6b);
 }
 
-/* Registration / serial status strip — sits below the upload button */
-.jph-status {
-  flex-direction: row;
-  gap: 16px;
-  margin-top: 8px;
-  margin-bottom: 0;
-}
-
-.jph-status__item {
-  color: #444;
-  font-size: 13px;
-}
-
-.jph-status__item--warn {
-  color: #b45309;
-}
-
-/* Airport lookup hint — sits directly under the location field */
+/* Airport lookup hint — directly under the Auto Fill location field */
 .jph-airport-hint {
-  font-size: 12px;
-  border-radius: 4px;
-  border: 1px solid;
-  padding: 4px;
-  color: #888;
-  margin-top: 2px;
-  min-height: 16px;
+  margin-top: 4px;
+  padding: 3px 6px;
+  border: 1px solid var(--border, #d5d5d5);
+  border-radius: 3px;
+  background: var(--muted, #f8f8f8);
+  color: var(--muted-foreground, #6b6b6b);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Manual date entry — matches the site's text inputs (h-8, border-control) */
+.jph-date-input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 32px;
+  margin-top: 6px;
+  padding: 1px 4px;
+  border: 1px solid var(--border-control, #848484);
+  border-radius: 3px;
+  background: var(--card, #fff);
+  color: var(--foreground, #2e2e2e);
+  font: inherit;
+  font-size: 14px;
+}
+
+.jph-date-input::placeholder {
+  color: var(--faint-foreground, #999);
+  font-style: italic;
+}
+
+.jph-date-input:focus-visible {
+  outline: 2px solid var(--ring, #107cc8);
+  outline-offset: 2px;
+}
+
+.jph-date-input--error {
+  border-color: var(--destructive, #b50f16);
 }
 
 /* Visibility state, toggled from jp.js instead of writing inline styles.
-   !important is load-bearing here: this class is also applied to JetPhotos'
-   own elements, whose stylesheet sets display via equally specific class
-   selectors that would otherwise win on source order. */
+   !important is load-bearing: it must beat any display rule on the
+   element it hides. */
 .jph-hidden {
   display: none !important;
 }

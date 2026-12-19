@@ -1,80 +1,209 @@
 {
-  "app_name":        { "message": "JetPhotos Helper" },
-  "app_description": { "message": "Verbesserungen des JetPhotos-Upload-Erlebnisses." },
-  "app_subtitle":    { "message": "Weniger \"Falsche Angaben\", mehr \"Zu viel oder zu wenig Kontrast\"" },
-
-  "offline_title":    { "message": "JetPhotos Helper: Offline-Modus" },
-  "offline_subtitle": { "message": "Vorschau, wie JetPhotos Ihr Foto vor dem Hochladen egalisiert." },
-  "offline_dropzone": { "message": "Bild hier ablegen oder klicken zur Auswahl" },
-
-  "offline_btn_centering": { "message": "Zentrieren" },
-  "offline_btn_horizon":   { "message": "Horizont" },
-  "offline_btn_equalize":  { "message": "Egalisieren" },
-  "offline_btn_histogram": { "message": "Histogramm" },
-  "offline_hist_black": { "message": "Schwarz" },
-  "offline_hist_white": { "message": "Weiß" },
-  "offline_hist_range": { "message": "Bereich" },
-  "offline_hist_clip":  { "message": "Clipping" },
-  "offline_btn_reset":     { "message": "Anderes Bild laden" },
-  "offline_compress_label":   { "message": "Auf 1024px komprimieren" },
-  "offline_compress_tooltip": { "message": "Die Upload-Tools von JetPhotos erstellen eine komprimierte Version des hochgeladenen Bildes. Verwenden Sie diese Option für die genaueste Vorschau der Online-Tools." },
-  "offline_fullsize_label":   { "message": "In voller Größe anzeigen" },
-  "offline_fullsize_tooltip": { "message": "Rendert das Bild mit 100% seiner nativen Auflösung. Ist es größer als das Fenster, lässt sich die Seite scrollen." },
-
-  "offline_status_processing":  { "message": "Verarbeitung…" },
-  "offline_status_jpeg_only":   { "message": "Nur JPEG-Dateien werden unterstützt." },
-  "offline_status_load_failed": { "message": "Bild konnte nicht geladen werden." },
-
-  "option_section_features": { "message": "Funktionen" },
-  "option_section_tweaks":   { "message": "Schnittstellenanpassungen" },
-
-  "option_fetch_reg_label":       { "message": "Nutzerfotos beim Ausfüllen prüfen" },
-  "option_fetch_reg_desc":        { "message": "Prüft, ob der Nutzer akzeptierte Fotos mit dem angegebenen Kennzeichen hat." },
-  "option_latest_date_label":     { "message": "Neuestes Fotodatum abrufen" },
-  "option_latest_date_desc":      { "message": "Gibt das neueste Aufnahmedatum für das angegebene Kennzeichen zurück." },
-  "option_manual_date_label":     { "message": "Manuelle Datumseingabe" },
-  "option_manual_date_desc":      { "message": "Ermöglicht die Eingabe des Fotodatums als Text (TT.MM.JJJJ) statt des Datumsauswählers." },
-  "option_iata_icao_label":       { "message": "IATA-zu-ICAO-Autovervollständigung" },
-  "option_iata_icao_desc":        { "message": "Schlägt automatisch das ICAO-Äquivalent vor, wenn ein IATA-Flughafencode eingegeben wird." },
-  "option_gps_icao_label":        { "message": "Flughafen aus Foto-GPS" },
-  "option_gps_icao_desc":         { "message": "Liest die GPS-EXIF-Daten des hochgeladenen Fotos und ermittelt den ICAO-Code des nächstgelegenen Flughafens." },
-  "option_hide_guidelines_label": { "message": "Einreichungsrichtlinien ausblenden" },
-  "option_hide_guidelines_desc":  { "message": "Blendet den Richtlinientext auf der linken Seite der Upload-Seite aus." },
-  "option_localize_utc_label":    { "message": "UTC-Zeitstempel lokalisieren" },
-  "option_localize_utc_desc":     { "message": "Konvertiert UTC-Zeitstempel auf der Seite in Ihre lokale Zeitzone." },
-  "option_show_status_label":     { "message": "Kennzeichen- & Seriennummern-Prüfung anzeigen" },
-  "option_show_status_desc":      { "message": "Zeigt den Prüfbereich für Kennzeichen und Seriennummer unter dem Upload-Button an." },
-  "option_launch_offline":        { "message": "Offline-Modus starten" },
-
-  "about_bmc_prompt":        { "message": "Ist diese Erweiterung nützlich?" },
-  "about_section_features":  { "message": "Funktionen" },
-  "about_feature_reg":       { "message": "Kennzeichen- und Datumssuche beim Ausfüllen" },
-  "about_feature_date":      { "message": "Manuelle Datumseingabe" },
-  "about_feature_guidelines":{ "message": "Einreichungsrichtlinien ausblenden" },
-  "about_feature_iata":      { "message": "Unterstützt den automatischen Austausch eines IATA-Flughafencodes durch sein ICAO-Äquivalent" },
-  "about_feature_gps":       { "message": "Nächstgelegener Flughafen aus den GPS-Koordinaten des Fotos" },
-  "about_feature_offline":   { "message": "Offline-Tools: Zentrierlinien, Horizontgitter, Egalisierung, Histogramm-Vorschau" },
-
-  "about_section_bugfixes":  { "message": "Fehlerbehebungen" },
-  "about_bugfix_trim":       { "message": "Eingabefelder werden automatisch von führenden/nachgestellten Leerzeichen bereinigt" },
-  "about_bugfix_serial":     { "message": "Seriennummer bleibt erhalten, wenn das Kennzeichen keine Autofill-Übereinstimmung hat" },
-  "about_credit_polyfill":   { "message": "Enthält" },
-  "about_credit_airports":   { "message": "Flughafendaten von" },
-  "about_bugfix_reg_copy":   { "message": "Kennzeichen wird automatisch im Formular eingetragen, wenn es beim automatischen Ausfüllen nicht gefunden wird" },
-
-  "about_section_changelog":       { "message": "Änderungsprotokoll" },
-  "about_changelog_v11":           { "message": "Version 1.1" },
-  "about_changelog_11_polish":     { "message": "Unterstützung für die polnische Sprache" },
-  "about_changelog_v12":           { "message": "Version 1.2" },
-  "about_changelog_12_renditions": { "message": "Unterstützung für Offline-Modus-Darstellungen in voller Größe, komprimiert auf 1024px (lange Seite) oder an das Fenster angepasst" },
-  "about_changelog_v121":          { "message": "Version 1.2.1" },
-  "about_changelog_121_fixes":     { "message": "Kleinere Fehlerbehebungen" },
-  "about_changelog_v130":          { "message": "Version 1.3.0" },
-  "about_changelog_130_gps":       { "message": "Unterstützung für die Ermittlung des Flughafencodes aus GPS-EXIF-Daten, sofern im hochgeladenen Bild vorhanden." },
-
-  "content_existing_entry": { "message": "Klicken Sie hier, um Ihre vorhandenen Einreichungen anzuzeigen" },
-  "content_latest_shoot":   { "message": "Letzte Aufnahme:" },
-  "content_gps_nearest":    { "message": "Nächster Flughafen laut Foto-GPS:" },
-  "content_serial_number":  { "message": "Seriennummer" },
-  "content_registration":   { "message": "Kennzeichen" }
+  "app_name": {
+    "message": "JetPhotos Helper"
+  },
+  "app_description": {
+    "message": "Verbesserungen des JetPhotos-Upload-Erlebnisses."
+  },
+  "app_subtitle": {
+    "message": "Weniger \"Falsche Angaben\", mehr \"Zu viel oder zu wenig Kontrast\""
+  },
+  "offline_title": {
+    "message": "JetPhotos Helper: Offline-Modus"
+  },
+  "offline_subtitle": {
+    "message": "Vorschau, wie JetPhotos Ihr Foto vor dem Hochladen egalisiert."
+  },
+  "offline_dropzone": {
+    "message": "Bild hier ablegen oder klicken zur Auswahl"
+  },
+  "offline_btn_centering": {
+    "message": "Zentrieren"
+  },
+  "offline_btn_horizon": {
+    "message": "Horizont"
+  },
+  "offline_btn_equalize": {
+    "message": "Egalisieren"
+  },
+  "offline_btn_histogram": {
+    "message": "Histogramm"
+  },
+  "offline_hist_black": {
+    "message": "Schwarz"
+  },
+  "offline_hist_white": {
+    "message": "Weiß"
+  },
+  "offline_hist_range": {
+    "message": "Bereich"
+  },
+  "offline_hist_clip": {
+    "message": "Clipping"
+  },
+  "offline_btn_reset": {
+    "message": "Anderes Bild laden"
+  },
+  "offline_compress_label": {
+    "message": "Auf 1024px komprimieren"
+  },
+  "offline_compress_tooltip": {
+    "message": "Die Upload-Tools von JetPhotos erstellen eine komprimierte Version des hochgeladenen Bildes. Verwenden Sie diese Option für die genaueste Vorschau der Online-Tools."
+  },
+  "offline_fullsize_label": {
+    "message": "In voller Größe anzeigen"
+  },
+  "offline_fullsize_tooltip": {
+    "message": "Rendert das Bild mit 100% seiner nativen Auflösung. Ist es größer als das Fenster, lässt sich die Seite scrollen."
+  },
+  "offline_status_processing": {
+    "message": "Verarbeitung…"
+  },
+  "offline_status_jpeg_only": {
+    "message": "Nur JPEG-Dateien werden unterstützt."
+  },
+  "offline_status_load_failed": {
+    "message": "Bild konnte nicht geladen werden."
+  },
+  "option_section_features": {
+    "message": "Funktionen"
+  },
+  "option_section_tweaks": {
+    "message": "Schnittstellenanpassungen"
+  },
+  "option_fetch_reg_label": {
+    "message": "Nutzerfotos beim Ausfüllen prüfen"
+  },
+  "option_fetch_reg_desc": {
+    "message": "Prüft, ob der Nutzer akzeptierte Fotos mit dem angegebenen Kennzeichen hat."
+  },
+  "option_latest_date_label": {
+    "message": "Neuestes Fotodatum abrufen"
+  },
+  "option_latest_date_desc": {
+    "message": "Gibt das neueste Aufnahmedatum für das angegebene Kennzeichen zurück."
+  },
+  "option_manual_date_label": {
+    "message": "Manuelle Datumseingabe"
+  },
+  "option_manual_date_desc": {
+    "message": "Ermöglicht die Eingabe des Fotodatums als Text (TT.MM.JJJJ) statt des Datumsauswählers."
+  },
+  "option_iata_icao_label": {
+    "message": "IATA-zu-ICAO-Autovervollständigung"
+  },
+  "option_iata_icao_desc": {
+    "message": "Schlägt automatisch das ICAO-Äquivalent vor, wenn ein IATA-Flughafencode eingegeben wird."
+  },
+  "option_gps_icao_label": {
+    "message": "Flughafen aus Foto-GPS"
+  },
+  "option_gps_icao_desc": {
+    "message": "Liest die GPS-EXIF-Daten des hochgeladenen Fotos und ermittelt den ICAO-Code des nächstgelegenen Flughafens."
+  },
+  "option_localize_utc_label": {
+    "message": "UTC-Zeitstempel lokalisieren"
+  },
+  "option_localize_utc_desc": {
+    "message": "Konvertiert UTC-Zeitstempel auf der Seite in Ihre lokale Zeitzone."
+  },
+  "option_launch_offline": {
+    "message": "Offline-Modus starten"
+  },
+  "about_bmc_prompt": {
+    "message": "Ist diese Erweiterung nützlich?"
+  },
+  "about_section_features": {
+    "message": "Funktionen"
+  },
+  "about_feature_reg": {
+    "message": "Kennzeichen- und Datumssuche beim Ausfüllen"
+  },
+  "about_feature_date": {
+    "message": "Manuelle Datumseingabe"
+  },
+  "about_feature_iata": {
+    "message": "Unterstützt den automatischen Austausch eines IATA-Flughafencodes durch sein ICAO-Äquivalent"
+  },
+  "about_feature_gps": {
+    "message": "Nächstgelegener Flughafen aus den GPS-Koordinaten des Fotos"
+  },
+  "about_feature_offline": {
+    "message": "Offline-Tools: Zentrierlinien, Horizontgitter, Egalisierung, Histogramm-Vorschau"
+  },
+  "about_section_bugfixes": {
+    "message": "Fehlerbehebungen"
+  },
+  "about_bugfix_trim": {
+    "message": "Eingabefelder werden automatisch von führenden/nachgestellten Leerzeichen bereinigt"
+  },
+  "about_bugfix_serial": {
+    "message": "Seriennummer bleibt erhalten, wenn das Kennzeichen keine Autofill-Übereinstimmung hat"
+  },
+  "about_credit_polyfill": {
+    "message": "Enthält"
+  },
+  "about_credit_airports": {
+    "message": "Flughafendaten von"
+  },
+  "about_section_changelog": {
+    "message": "Änderungsprotokoll"
+  },
+  "about_changelog_v11": {
+    "message": "Version 1.1"
+  },
+  "about_changelog_11_polish": {
+    "message": "Unterstützung für die polnische Sprache"
+  },
+  "about_changelog_v12": {
+    "message": "Version 1.2"
+  },
+  "about_changelog_12_renditions": {
+    "message": "Unterstützung für Offline-Modus-Darstellungen in voller Größe, komprimiert auf 1024px (lange Seite) oder an das Fenster angepasst"
+  },
+  "about_changelog_v121": {
+    "message": "Version 1.2.1"
+  },
+  "about_changelog_121_fixes": {
+    "message": "Kleinere Fehlerbehebungen"
+  },
+  "about_changelog_v130": {
+    "message": "Version 1.3.0"
+  },
+  "about_changelog_130_gps": {
+    "message": "Unterstützung für die Ermittlung des Flughafencodes aus GPS-EXIF-Daten, sofern im hochgeladenen Bild vorhanden."
+  },
+  "content_existing_entry": {
+    "message": "Klicken Sie hier, um Ihre vorhandenen Einreichungen anzuzeigen"
+  },
+  "content_latest_shoot": {
+    "message": "Letzte Aufnahme:"
+  },
+  "content_gps_nearest": {
+    "message": "Nächster Flughafen laut Foto-GPS:"
+  },
+  "content_date_placeholder": {
+    "message": "MM/TT/JJJJ"
+  },
+  "content_date_invalid": {
+    "message": "Gib ein gültiges Datum (MM/TT/JJJJ) ein, das die Datumsauswahl zulässt."
+  },
+  "popup_theme_light": {
+    "message": "Design: hell"
+  },
+  "popup_theme_dark": {
+    "message": "Design: dunkel"
+  },
+  "popup_theme_system": {
+    "message": "Design: automatisch (Systemeinstellung)"
+  },
+  "about_changelog_v200": {
+    "message": "Version 2.0.0"
+  },
+  "about_changelog_200_redesign": {
+    "message": "Oberfläche an die neu gestaltete JetPhotos-Website angepasst, neues Logo, Unterstützung für helles/dunkles Design"
+  },
+  "about_changelog_200_retired": {
+    "message": "Funktionen entfernt, die die neue Website selbst übernimmt: Ausblenden der Upload-Richtlinien, Registrierungs- & Seriennummernprüfung und Übernahme der Registrierung, wenn Auto-Fill nichts findet"
+  }
 }

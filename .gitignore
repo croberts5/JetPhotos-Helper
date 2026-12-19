@@ -4,8 +4,12 @@ node_modules/
 # Build output
 dist/
 
+# Packaged releases (attach to GitHub releases instead)
+*.zip
+
 # Claude
 .claude/
+Claude outputs/
 
 # OS
 .DS_Store

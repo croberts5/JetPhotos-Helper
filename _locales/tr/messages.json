@@ -1,80 +1,209 @@
 {
-  "app_name":        { "message": "JetPhotos Yardımcısı" },
-  "app_description": { "message": "JetPhotos yükleme deneyimini iyileştirmeler." },
-  "app_subtitle":    { "message": "Daha az \"Hatalı bilgi\", daha fazla \"Çok fazla veya çok az kontrast\"" },
-
-  "offline_title":    { "message": "JetPhotos Helper: Çevrimdışı Mod" },
-  "offline_subtitle": { "message": "JetPhotos'un fotoğrafınızı yüklemeden önce nasıl eşitleyeceğini önizleyin." },
-  "offline_dropzone": { "message": "Buraya bir görüntü bırakın veya seçmek için tıklayın" },
-
-  "offline_btn_centering": { "message": "Ortala" },
-  "offline_btn_horizon":   { "message": "Ufuk" },
-  "offline_btn_equalize":  { "message": "Eşitle" },
-  "offline_btn_histogram": { "message": "Histogram" },
-  "offline_hist_black": { "message": "Siyah" },
-  "offline_hist_white": { "message": "Beyaz" },
-  "offline_hist_range": { "message": "Aralık" },
-  "offline_hist_clip":  { "message": "Kırpma" },
-  "offline_btn_reset":     { "message": "Başka bir görüntü yükle" },
-  "offline_compress_label":   { "message": "1024px'e sıkıştır" },
-  "offline_compress_tooltip": { "message": "JetPhotos'un yükleme araçları, yüklenen görselin sıkıştırılmış bir sürümünü oluşturur. Çevrimiçi araçların sonucuna en yakın önizleme için bu seçeneği kullanın." },
-  "offline_fullsize_label":   { "message": "Tam boyutta görüntüle" },
-  "offline_fullsize_tooltip": { "message": "Görseli yerel çözünürlüğünün %100'ünde gösterir. Pencereden büyükse sayfa kaydırılır." },
-
-  "offline_status_processing":  { "message": "İşleniyor…" },
-  "offline_status_jpeg_only":   { "message": "Yalnızca JPEG dosyaları desteklenmektedir." },
-  "offline_status_load_failed": { "message": "Görüntü yüklenemedi." },
-
-  "option_section_features": { "message": "Özellikler" },
-  "option_section_tweaks":   { "message": "Arayüz Ayarları" },
-
-  "option_fetch_reg_label":       { "message": "Otomatik doldurma sırasında kullanıcı fotoğraflarını kontrol et" },
-  "option_fetch_reg_desc":        { "message": "Kullanıcının verilen tescil numarasıyla kabul edilmiş fotoğrafları olup olmadığını kontrol eder." },
-  "option_latest_date_label":     { "message": "En son fotoğraf tarihini getir" },
-  "option_latest_date_desc":      { "message": "Verilen tescil numarası için en son çekim tarihini döndürür." },
-  "option_manual_date_label":     { "message": "Manuel tarih girişi" },
-  "option_manual_date_desc":      { "message": "Tarih seçici yerine fotoğraf tarihini metin olarak (AA/GG/YYYY) girmeyi sağlar." },
-  "option_iata_icao_label":       { "message": "IATA'dan ICAO'ya otomatik tamamlama" },
-  "option_iata_icao_desc":        { "message": "Bir IATA havalimanı kodu girildiğinde otomatik olarak ICAO eşdeğerini önerir." },
-  "option_gps_icao_label":        { "message": "Fotoğraf GPS'inden havalimanı" },
-  "option_gps_icao_desc":         { "message": "Yüklenen fotoğrafın GPS EXIF verilerini okur ve en yakın havalimanının ICAO kodunu eşleştirir." },
-  "option_hide_guidelines_label": { "message": "Gönderim yönergelerini gizle" },
-  "option_hide_guidelines_desc":  { "message": "Yükleme sayfasının sol tarafındaki gönderim yönergeleri metnini gizler." },
-  "option_localize_utc_label":    { "message": "UTC zaman damgasını yerelleştir" },
-  "option_localize_utc_desc":     { "message": "Sayfadaki UTC zaman damgalarını yerel saat diliminize dönüştürür." },
-  "option_show_status_label":     { "message": "Tescil ve seri numarası kontrolünü göster" },
-  "option_show_status_desc":      { "message": "Yükleme düğmesinin altında tescil ve seri numarası kontrol bölümünü gösterir." },
-  "option_launch_offline":        { "message": "Çevrimdışı modu başlat" },
-
-  "about_bmc_prompt":        { "message": "Bu eklentiyi faydalı buldunuz mu?" },
-  "about_section_features":  { "message": "Özellikler" },
-  "about_feature_reg":       { "message": "Otomatik doldurma sırasında tescil ve tarih arama" },
-  "about_feature_date":      { "message": "Manuel tarih girişi" },
-  "about_feature_guidelines":{ "message": "Gönderim yönergelerini gizle" },
-  "about_feature_iata":      { "message": "Girilen IATA havalimanı kodunu otomatik olarak ICAO eşdeğeriyle değiştirme desteği" },
-  "about_feature_gps":       { "message": "Fotoğrafın GPS koordinatlarına göre en yakın havalimanı" },
-  "about_feature_offline":   { "message": "Çevrimdışı araçlar: ortalama çizgileri, ufuk ızgarası, eşitleme, histogram önizleme" },
-
-  "about_section_bugfixes":  { "message": "Hata Düzeltmeleri" },
-  "about_bugfix_trim":       { "message": "Giriş alanlarındaki baştaki/sondaki boşluklar otomatik kaldırılır" },
-  "about_bugfix_serial":     { "message": "Kayıt numarası otomatik doldurma ile eşleşmediğinde seri numarası korunur" },
-  "about_credit_polyfill":   { "message": "İçerir:" },
-  "about_credit_airports":   { "message": "Havalimanı verileri:" },
-  "about_bugfix_reg_copy":   { "message": "Otomatik doldurma sırasında bulunamazsa kayıt numarası otomatik olarak forma girilir" },
-
-  "about_section_changelog":       { "message": "Değişiklik günlüğü" },
-  "about_changelog_v11":           { "message": "Sürüm 1.1" },
-  "about_changelog_11_polish":     { "message": "Lehçe dil desteği" },
-  "about_changelog_v12":           { "message": "Sürüm 1.2" },
-  "about_changelog_12_renditions": { "message": "Çevrimdışı mod görüntülerinin tam boyutta, 1024px'e (uzun kenar) sıkıştırılmış veya pencereye sığdırılmış olarak desteklenmesi" },
-  "about_changelog_v121":          { "message": "Sürüm 1.2.1" },
-  "about_changelog_121_fixes":     { "message": "Küçük hata düzeltmeleri" },
-  "about_changelog_v130":          { "message": "Sürüm 1.3.0" },
-  "about_changelog_130_gps":       { "message": "Yüklenen görselde mevcutsa GPS EXIF verilerinden havalimanı kodunu belirleme desteği." },
-
-  "content_existing_entry": { "message": "Mevcut gönderimleri görüntülemek için tıklayın" },
-  "content_latest_shoot":   { "message": "Son çekim:" },
-  "content_gps_nearest":    { "message": "Fotoğraf GPS'ine göre en yakın havalimanı:" },
-  "content_serial_number":  { "message": "Seri numarası" },
-  "content_registration":   { "message": "Tescil" }
+  "app_name": {
+    "message": "JetPhotos Yardımcısı"
+  },
+  "app_description": {
+    "message": "JetPhotos yükleme deneyimini iyileştirmeler."
+  },
+  "app_subtitle": {
+    "message": "Daha az \"Hatalı bilgi\", daha fazla \"Çok fazla veya çok az kontrast\""
+  },
+  "offline_title": {
+    "message": "JetPhotos Helper: Çevrimdışı Mod"
+  },
+  "offline_subtitle": {
+    "message": "JetPhotos'un fotoğrafınızı yüklemeden önce nasıl eşitleyeceğini önizleyin."
+  },
+  "offline_dropzone": {
+    "message": "Buraya bir görüntü bırakın veya seçmek için tıklayın"
+  },
+  "offline_btn_centering": {
+    "message": "Ortala"
+  },
+  "offline_btn_horizon": {
+    "message": "Ufuk"
+  },
+  "offline_btn_equalize": {
+    "message": "Eşitle"
+  },
+  "offline_btn_histogram": {
+    "message": "Histogram"
+  },
+  "offline_hist_black": {
+    "message": "Siyah"
+  },
+  "offline_hist_white": {
+    "message": "Beyaz"
+  },
+  "offline_hist_range": {
+    "message": "Aralık"
+  },
+  "offline_hist_clip": {
+    "message": "Kırpma"
+  },
+  "offline_btn_reset": {
+    "message": "Başka bir görüntü yükle"
+  },
+  "offline_compress_label": {
+    "message": "1024px'e sıkıştır"
+  },
+  "offline_compress_tooltip": {
+    "message": "JetPhotos'un yükleme araçları, yüklenen görselin sıkıştırılmış bir sürümünü oluşturur. Çevrimiçi araçların sonucuna en yakın önizleme için bu seçeneği kullanın."
+  },
+  "offline_fullsize_label": {
+    "message": "Tam boyutta görüntüle"
+  },
+  "offline_fullsize_tooltip": {
+    "message": "Görseli yerel çözünürlüğünün %100'ünde gösterir. Pencereden büyükse sayfa kaydırılır."
+  },
+  "offline_status_processing": {
+    "message": "İşleniyor…"
+  },
+  "offline_status_jpeg_only": {
+    "message": "Yalnızca JPEG dosyaları desteklenmektedir."
+  },
+  "offline_status_load_failed": {
+    "message": "Görüntü yüklenemedi."
+  },
+  "option_section_features": {
+    "message": "Özellikler"
+  },
+  "option_section_tweaks": {
+    "message": "Arayüz Ayarları"
+  },
+  "option_fetch_reg_label": {
+    "message": "Otomatik doldurma sırasında kullanıcı fotoğraflarını kontrol et"
+  },
+  "option_fetch_reg_desc": {
+    "message": "Kullanıcının verilen tescil numarasıyla kabul edilmiş fotoğrafları olup olmadığını kontrol eder."
+  },
+  "option_latest_date_label": {
+    "message": "En son fotoğraf tarihini getir"
+  },
+  "option_latest_date_desc": {
+    "message": "Verilen tescil numarası için en son çekim tarihini döndürür."
+  },
+  "option_manual_date_label": {
+    "message": "Manuel tarih girişi"
+  },
+  "option_manual_date_desc": {
+    "message": "Tarih seçici yerine fotoğraf tarihini metin olarak (AA/GG/YYYY) girmeyi sağlar."
+  },
+  "option_iata_icao_label": {
+    "message": "IATA'dan ICAO'ya otomatik tamamlama"
+  },
+  "option_iata_icao_desc": {
+    "message": "Bir IATA havalimanı kodu girildiğinde otomatik olarak ICAO eşdeğerini önerir."
+  },
+  "option_gps_icao_label": {
+    "message": "Fotoğraf GPS'inden havalimanı"
+  },
+  "option_gps_icao_desc": {
+    "message": "Yüklenen fotoğrafın GPS EXIF verilerini okur ve en yakın havalimanının ICAO kodunu eşleştirir."
+  },
+  "option_localize_utc_label": {
+    "message": "UTC zaman damgasını yerelleştir"
+  },
+  "option_localize_utc_desc": {
+    "message": "Sayfadaki UTC zaman damgalarını yerel saat diliminize dönüştürür."
+  },
+  "option_launch_offline": {
+    "message": "Çevrimdışı modu başlat"
+  },
+  "about_bmc_prompt": {
+    "message": "Bu eklentiyi faydalı buldunuz mu?"
+  },
+  "about_section_features": {
+    "message": "Özellikler"
+  },
+  "about_feature_reg": {
+    "message": "Otomatik doldurma sırasında tescil ve tarih arama"
+  },
+  "about_feature_date": {
+    "message": "Manuel tarih girişi"
+  },
+  "about_feature_iata": {
+    "message": "Girilen IATA havalimanı kodunu otomatik olarak ICAO eşdeğeriyle değiştirme desteği"
+  },
+  "about_feature_gps": {
+    "message": "Fotoğrafın GPS koordinatlarına göre en yakın havalimanı"
+  },
+  "about_feature_offline": {
+    "message": "Çevrimdışı araçlar: ortalama çizgileri, ufuk ızgarası, eşitleme, histogram önizleme"
+  },
+  "about_section_bugfixes": {
+    "message": "Hata Düzeltmeleri"
+  },
+  "about_bugfix_trim": {
+    "message": "Giriş alanlarındaki baştaki/sondaki boşluklar otomatik kaldırılır"
+  },
+  "about_bugfix_serial": {
+    "message": "Kayıt numarası otomatik doldurma ile eşleşmediğinde seri numarası korunur"
+  },
+  "about_credit_polyfill": {
+    "message": "İçerir:"
+  },
+  "about_credit_airports": {
+    "message": "Havalimanı verileri:"
+  },
+  "about_section_changelog": {
+    "message": "Değişiklik günlüğü"
+  },
+  "about_changelog_v11": {
+    "message": "Sürüm 1.1"
+  },
+  "about_changelog_11_polish": {
+    "message": "Lehçe dil desteği"
+  },
+  "about_changelog_v12": {
+    "message": "Sürüm 1.2"
+  },
+  "about_changelog_12_renditions": {
+    "message": "Çevrimdışı mod görüntülerinin tam boyutta, 1024px'e (uzun kenar) sıkıştırılmış veya pencereye sığdırılmış olarak desteklenmesi"
+  },
+  "about_changelog_v121": {
+    "message": "Sürüm 1.2.1"
+  },
+  "about_changelog_121_fixes": {
+    "message": "Küçük hata düzeltmeleri"
+  },
+  "about_changelog_v130": {
+    "message": "Sürüm 1.3.0"
+  },
+  "about_changelog_130_gps": {
+    "message": "Yüklenen görselde mevcutsa GPS EXIF verilerinden havalimanı kodunu belirleme desteği."
+  },
+  "content_existing_entry": {
+    "message": "Mevcut gönderimleri görüntülemek için tıklayın"
+  },
+  "content_latest_shoot": {
+    "message": "Son çekim:"
+  },
+  "content_gps_nearest": {
+    "message": "Fotoğraf GPS'ine göre en yakın havalimanı:"
+  },
+  "content_date_placeholder": {
+    "message": "AA/GG/YYYY"
+  },
+  "content_date_invalid": {
+    "message": "Tarih seçicinin izin verdiği geçerli bir tarih girin (AA/GG/YYYY)."
+  },
+  "popup_theme_light": {
+    "message": "Tema: açık"
+  },
+  "popup_theme_dark": {
+    "message": "Tema: koyu"
+  },
+  "popup_theme_system": {
+    "message": "Tema: otomatik (sistem ayarı)"
+  },
+  "about_changelog_v200": {
+    "message": "Sürüm 2.0.0"
+  },
+  "about_changelog_200_redesign": {
+    "message": "Arayüz yeniden tasarlanan JetPhotos sitesine uyacak şekilde güncellendi, yeni logo, açık/koyu tema desteği"
+  },
+  "about_changelog_200_retired": {
+    "message": "Yeni sitenin artık kendisi yaptığı özellikler kaldırıldı: yükleme yönergelerini gizleme, tescil ve seri numarası kontrolü ve Auto-Fill eşleşme bulamadığında tescilin kopyalanması"
+  }
 }

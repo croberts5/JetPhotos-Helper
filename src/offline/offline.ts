@@ -1,6 +1,9 @@
 import browser from 'webextension-polyfill';
 import { equalizeImageData, loadFileToCanvas, resizeToLongSide } from './equalize';
 import { t, loadLocale, initDomI18n } from '../i18n';
+import { initTheme } from '../shared/theme';
+
+initTheme();
 
 const dropzone         = document.getElementById('dropzone') as HTMLDivElement;
 const previewWrap      = document.querySelector('.preview-wrap') as HTMLDivElement;

@@ -1,5 +1,8 @@
 import browser from 'webextension-polyfill';
-import { loadLocale, initDomI18n } from '../i18n';
+import { t, loadLocale, initDomI18n } from '../i18n';
+import { initTheme, getThemePref, setThemePref, THEME_PREFS, type ThemePref } from '../shared/theme';
+
+initTheme();
 
 const NAMESPACE  = 'jpHelper';
 const LOCALE_KEY = `${NAMESPACE}.locale`;
@@ -62,6 +65,7 @@ langDropdown.addEventListener('click', async (e) => {
     await loadLocale(locale);
     initDomI18n();
     setActiveLang(locale);
+    renderThemeBtn();
     langDropdown.classList.remove('open');
 });
 
@@ -72,6 +76,34 @@ function setActiveLang(code: string): void {
         btn.classList.toggle('active', btn.dataset.locale === code);
     });
 }
+
+// --- Theme button: cycles Auto (OS setting) → Light → Dark ---
+
+const themeBtn = document.getElementById('themeBtn') as HTMLButtonElement;
+
+const THEME_LABEL_KEYS: Record<ThemePref, string> = {
+    system: 'popup_theme_system',
+    light: 'popup_theme_light',
+    dark:  'popup_theme_dark',
+};
+
+let themePref: ThemePref = 'system';
+
+function renderThemeBtn(): void {
+    // One icon per setting is in jp.html; show the current one.
+    themeBtn.querySelectorAll<SVGElement>('[data-theme-icon]').forEach(icon => {
+        icon.toggleAttribute('hidden', icon.dataset.themeIcon !== themePref);
+    });
+    const label = t(THEME_LABEL_KEYS[themePref]);
+    themeBtn.title = label;
+    themeBtn.setAttribute('aria-label', label);
+}
+
+themeBtn.addEventListener('click', async () => {
+    themePref = THEME_PREFS[(THEME_PREFS.indexOf(themePref) + 1) % THEME_PREFS.length];
+    renderThemeBtn();
+    await setThemePref(themePref);
+});
 
 // --- Checkboxes ---
 
@@ -93,6 +125,11 @@ document.getElementById('aboutBtn')?.addEventListener('click', () => {
 
 // --- Init ---
 
+// Settings for features retired in 2.0.0 (the redesigned site covers them).
+// jpHelper.appearance: a setting from 2.0.0 pre-releases.
+const RETIRED_KEYS = ['hideLeftColumnUpload', 'showRegSerialStatus', 'appearance'].map(k => `${NAMESPACE}.${k}`);
+browser.storage.local.remove(RETIRED_KEYS).catch(() => {});
+
 (async () => {
     const stored     = await browser.storage.local.get([...cbKeys, LOCALE_KEY]);
     const storedLang = stored[LOCALE_KEY] as string | undefined;
@@ -101,6 +138,8 @@ document.getElementById('aboutBtn')?.addEventListener('click', () => {
     if (storedLang) await loadLocale(storedLang);
     initDomI18n();
     setActiveLang(activeLang);
+    themePref = await getThemePref();
+    renderThemeBtn();
 
     checkboxes.forEach(cb => {
         // defaultChecked mirrors the HTML `checked` attribute, letting a

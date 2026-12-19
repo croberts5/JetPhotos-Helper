@@ -1,3 +1,5 @@
+/* Popup. Colours, font and radii come from ../shared/theme.css. */
+
 html {
   scrollbar-width: thin;
   box-sizing: border-box;
@@ -13,24 +15,35 @@ body {
   width: 320px;
   max-width: 100%;
   margin: 0;
-  padding: 12px;
-  background-color: #282828;
-  color: #ffffff;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
   overflow-y: auto;
 }
 
-h1 {
-  font-size: 18px;
-  font-style: italic;
-  margin: 0;
-}
-
+/* Header bar in the site's top-bar ("chrome") colours, which stay dark in
+   both themes. */
 .header-row {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0 0 4px 0;
+  padding: 8px 12px;
+  background: var(--chrome);
+  color: var(--chrome-foreground);
+}
+
+h1 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+main,
+.content {
+  padding: 12px;
 }
 
 .header-actions {
@@ -39,42 +52,32 @@ h1 {
   align-items: center;
 }
 
-.header-actions > button {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  background: transparent;
-  color: #888;
+.header-actions > button,
+.header-actions .lang-wrap > button {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 6px;
   border: none;
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: #bdbdbd;
   cursor: pointer;
-  font-size: 15px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
   transition: background 0.15s, color 0.15s;
 }
 
+.header-actions > button { font-size: 15px; }
 .header-actions .lang-wrap > button {
-  height: 26px;
-  min-width: 26px;
-  padding: 0 5px;
-  border-radius: 6px;
-  background: transparent;
-  color: #888;
-  border: none;
-  cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.03em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s, color 0.15s;
 }
+
 .header-actions > button:hover,
 .header-actions .lang-wrap > button:hover {
-  background: #333;
+  background: rgba(255, 255, 255, 0.12);
   color: #fff;
 }
 
@@ -87,12 +90,13 @@ h1 {
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
-  background: #1f1f1f;
-  border: 1px solid #3a3a3a;
-  border-radius: 8px;
-  padding: 4px;
   z-index: 100;
   min-width: 148px;
+  padding: 4px;
+  background: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-box);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
 }
 
 .lang-dropdown.open {
@@ -102,38 +106,30 @@ h1 {
 .lang-dropdown button {
   display: block;
   width: 100%;
-  text-align: left;
-  background: none;
-  border: none;
-  color: #ccc;
   padding: 6px 10px;
-  font-size: 13px;
-  cursor: pointer;
-  border-radius: 5px;
+  border: none;
+  border-radius: var(--radius-btn);
+  background: none;
+  color: var(--foreground);
+  font-size: 14px;
+  text-align: left;
   white-space: nowrap;
+  cursor: pointer;
 }
 
-.lang-dropdown button:hover  { background: #2a2a2a; color: #fff; }
-.lang-dropdown button.active { background: #1a3a6e; color: #6baed6; }
+.lang-dropdown button:hover  { background: var(--accent); }
+.lang-dropdown button.active { background: var(--inverse); color: var(--inverse-foreground); }
 
-h4 {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #666;
-  margin: 14px 0 6px 0;
+.jp-heading {
+  margin: 14px 12px 8px;
 }
 
-h4:first-of-type {
-  margin-top: 6px;
+.header-row + .jp-heading {
+  margin-top: 12px;
 }
 
 .option {
-  background-color: #1f1f1f;
-  border-radius: 8px;
-  padding: 10px;
-  margin-bottom: 8px;
+  margin: 0 12px 8px;
 }
 
 .option-header {
@@ -144,45 +140,42 @@ h4:first-of-type {
 
 .option label {
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .option-description {
-  margin-top: 6px;
-  font-size: 12px;
-  color: #b5b5b5;
+  margin-top: 4px;
+  padding-left: 24px;
+  font-size: 13px;
+  color: var(--muted-foreground);
   line-height: 1.4;
 }
 
 input[type="checkbox"] {
   width: 16px;
   height: 16px;
+  margin: 0;
+  flex-shrink: 0;
   cursor: pointer;
 }
 
 .offline-btn-wrap {
   position: sticky;
   bottom: 0;
-  background: #282828;
-  padding-top: 4px;
-  padding-bottom: 4px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--background);
+  border-top: 1px solid var(--border);
 }
 
 #launchOfflineMode {
   width: 100%;
-  padding: 10px;
-  background-color: #2a6edd;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
 }
-#launchOfflineMode:hover { background-color: #1f5cc4; }
 
-.divider {
-  height: 1px;
-  background-color: #3a3a3a;
-  margin: 8px 0;
+/* The theme button holds one icon per setting; config.ts marks all but the
+   current one `hidden`. Browsers don't hide SVG elements for that attribute
+   on their own, so do it here. */
+#themeBtn svg[hidden] {
+  display: none;
 }

@@ -5,28 +5,57 @@ A Chrome/Firefox extension that improves the photo upload experience on [JetPhot
 ## Features
 
 ### Upload page enhancements
-- **Registration check** — on auto-fill, verifies whether the user already has accepted photos with the provided registration number (JP currently only does this if the given registration and airport combo are in their database)
-- **Latest photo date** — fetches the most recent shoot date for a given registration
-- **Manual date entry** — type the photo date as text (MM/DD/YYYY) instead of using the date picker
-- **IATA → ICAO autocomplete** — automatically swaps a 3-letter IATA airport code for its 4-letter ICAO equivalent in the location field
-- **Airport from photo GPS** — reads the GPS coordinates embedded in the selected photo and fills the location field with the nearest airport's ICAO code
-- **Hide submission guidelines** — collapses the left-column guidelines panel for a cleaner upload view
+Each of these is a setting in the popup (all off by default):
 
+- **Registration check** — on Auto-Fill, checks whether you already have accepted photos of the registration and links to them (JP's own `regExists` flag only matches the exact registration + airport pair)
+- **Latest photo date** — on Auto-Fill, shows the most recent photo date anyone has for the registration. Shown with the registration check in a panel below JP's Auto-Fill result card
+- **IATA → ICAO autocomplete** — swaps a 3-letter IATA code typed in the Auto-Fill airport field for its 4-letter ICAO code, and names the airport underneath
+- **Airport from photo GPS** — reads the GPS coordinates in the chosen photo and fills the Auto-Fill airport field with the nearest airport's ICAO code (within 25 km, and only if the field is empty)
+- **Manual date entry** — type the photo date as text (MM/DD/YYYY or YYYY-MM-DD); the extension drives JP's date picker so the form stays in sync, and rejects dates the picker doesn't allow
+- **Localize UTC timestamp** — rewrites `YYYY-MM-DD HH:MM UTC` timestamps in the upload page heading (e.g. the rejected-photo expiry) in your local time
+
+### Popup
+- The settings above, grouped as Features and Interface Tweaks
+- **Theme** button — Auto (follows the OS light/dark setting, the default), Light or Dark, for the popup, About page and offline mode
+- **Language** picker — overrides the browser language for the extension's own pages
+- **About** page — features, changelog and credits
+- **Launch offline mode**
 
 ### Offline mode
-A standalone image inspector (no upload required) for previewing how JetPhotos will process your photo:
+A standalone image inspector (no upload required) for previewing how JetPhotos will process your photo. Drop a JPEG on the page or click to choose one; the close button on the image's corner clears it.
 
 - **Equalize** — applies the same histogram equalization + gamma correction pipeline JetPhotos uses
-- **Center** — overlays centering lines at 23/50/77% (vertical) and 28/50/72% (horizontal) matching JetPhotos' framing guides
-- **Horizon** — overlays a 32px grid for checking horizon alignment
+- **Center** — overlays centering lines at 23/50/77% (vertical) and 28/50/72% (horizontal) matching JetPhotos' framing guides. Click or drag on the image with the left button for a horizontal line and its mirror across the centre, or the right button for a vertical pair
+- **Horizon** — overlays a 32px grid for checking horizon alignment, with a 3× magnifier under the cursor
 - **Histogram** — renders a luminance histogram with gray fill, blue stroke, and a pink average line, scaled to clip dominant spikes the same way JetPhotos does
 - **Compress to 1024px** — resizes the long side to 1024px before processing, matching JetPhotos' upload compression
+- **Render at full size** — shows the image at its actual pixel size (scroll to pan) instead of scaled to fit the window
+
+Both checkboxes are remembered between sessions.
 
 ## Bug fixes
 
-- **Input trimming** — all text fields automatically strip leading and trailing whitespace
-- **Serial number preservation** — a serial number entered before the registration is no longer erased when the registration field is filled and has no auto-fill match
-- **Registration fallback** — when a registration is not found in the JetPhotos auto-fill database, it is automatically copied into the Registration field
+- **Input trimming** — the Auto Fill fields and Serial Number strip leading and trailing whitespace
+- **Serial number preservation** — a serial number typed before Auto-Fill is restored when the registration has no auto-fill match (JP still clears it)
+
+### Retired in 2.0.0
+
+The redesigned site now covers these natively, so they were removed:
+- **Hide submission guidelines** — the guidelines panel is collapsed by default
+- **Registration & serial check** — the Auto-Fill result card shows which fields are set
+- **Registration fallback** — the typed registration is kept when Auto-Fill finds no match
+
+## How it hooks the site
+
+jetphotos.com is a Next.js app. Auto-Fill is a React Server Action (`POST /addphotos` with a `next-action` header, reply in RSC `text/x-component` format). `page-hook.js` wraps `window.fetch` in the page world, extracts the row containing `fillAircraft`, and posts it to the content script. Form fields are React-controlled, so the content script writes them through the native value setter and dispatches `input`/`change` events. Registration lookups use the server-rendered `/search?keywords-type=reg&…` pages and `/api/viewer` for the signed-in user's id.
+
+## Permissions
+
+Only `storage` (for settings). Content scripts run on `https://www.jetphotos.com/*`; the upload-page features activate on `/addphotos`.
+
+## Theming
+
+`src/shared/theme.css` mirrors the site's design tokens (Fira Sans, 3px/4px radii, light and dark palettes). The popup's theme button switches the popup, About page and offline mode between Auto (follows the OS light/dark setting, the default), Light and Dark. Injected upload-page UI uses the site's own CSS variables directly, so it follows the theme chosen on jetphotos.com.
 
 ## Project structure
 
@@ -34,24 +63,34 @@ A standalone image inspector (no upload required) for previewing how JetPhotos w
 ├── src/
 │   ├── offline/
 │   │   ├── equalize.ts     # Histogram equalization + gamma correction + resize helpers
-│   │   ├── offline.ts      # Offline mode logic (canvas rendering, histogram, overlays)
+│   │   ├── offline.ts      # Offline mode logic (canvas rendering, histogram, overlays, magnifier)
 │   │   ├── offline.html
 │   │   └── offline.css
 │   ├── options/
-│   │   ├── config.ts       # Popup script — settings, language picker, storage
-│   │   ├── exif.ts         # Minimal EXIF GPS reader (JPEG APP1 → TIFF IFD → GPS sub-IFD)
+│   │   ├── config.ts       # Popup script — settings, theme button, language picker, storage
 │   │   ├── jp.ts           # Content script — upload page enhancements
+│   │   ├── jp-content.css  # Styles for UI injected into jetphotos.com (uses the site's CSS variables)
+│   │   ├── exif.ts         # Minimal EXIF GPS reader (JPEG APP1 → TIFF IFD → GPS sub-IFD)
 │   │   ├── about.ts        # About page script
-│   │   ├── jp.html / jp.css
-│   │   └── about.html / about.css
-│   ├── content.ts          # Injected at document_start — bootstraps page-hook
-│   ├── page-hook.js        # Web-accessible page hook (intercepts XHR responses)
+│   │   ├── jp.html / jp.css        # Popup
+│   │   └── about.html / about.css  # About page
+│   ├── shared/
+│   │   ├── theme.css       # JetPhotos design tokens + Fira Sans for extension pages
+│   │   └── theme.ts        # Applies the popup's Auto / Light / Dark choice
+│   ├── content.ts          # document_start — injects the page hook
+│   ├── page-hook.js        # Page-world fetch hook (Auto-Fill server action)
 │   ├── i18n.ts             # t(), loadLocale(), initDomI18n()
 │   └── globals.d.ts        # TypeScript ambient declarations
 ├── _locales/               # i18n strings (en, es, fr, de, it, pt, pl, zh_CN, ja, tr, ru)
+├── fonts/                  # Fira Sans woff2 + licence (SIL OFL 1.1)
+├── icons/                  # Toolbar icons (16/32/48/128 px PNG) + icon.svg source
+├── favicon.png             # 512 px icon used by the popup, About page and offline mode
+├── airports.json           # ICAO → [IATA, name, city, lat, lon], generated from OurAirports
 ├── dist/                   # Build output — load this directory as the extension
 ├── scripts/
-│   └── build.js            # esbuild bundler + static asset copier
+│   ├── build.js            # esbuild bundler + static asset copier
+│   └── build-airports.js   # Regenerates airports.json from OurAirports
+├── THIRD_PARTY_NOTICES.md
 └── manifest.json
 ```
 
@@ -63,20 +102,14 @@ A standalone image inspector (no upload required) for previewing how JetPhotos w
 npm install
 ```
 
-**Production build**
-```bash
-npm run build
-```
-
-**Development build** (unminified, inline sourcemaps)
-```bash
-node scripts/build.js --dev
-```
-
-**Watch mode**
-```bash
-node scripts/build.js --dev --watch
-```
+| Command | What it does |
+|---|---|
+| `npm run build` | Type-check, then production build into `dist/` |
+| `npm run dev` | Development build (unminified, inline sourcemaps) |
+| `npm run watch` | Development build, rebuilding on change |
+| `npm run typecheck` | TypeScript check only |
+| `npm run lint` | ESLint |
+| `npm run build:airports` | Re-download OurAirports data and regenerate `airports.json` |
 
 The compiled extension lives in `dist/`. Load it in Chrome via `chrome://extensions` → *Load unpacked*, or in Firefox via `about:debugging` → *Load Temporary Add-on*.
 

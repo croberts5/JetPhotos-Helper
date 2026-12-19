@@ -1,80 +1,209 @@
 {
-  "app_name":        { "message": "JetPhotos Helper" },
-  "app_description": { "message": "Improvements to the JetPhotos upload experience." },
-  "app_subtitle":    { "message": "Less \"Bad info\" more \"Too much or too little contrast\"" },
-
-  "offline_title":    { "message": "JetPhotos Helper: Offline Mode" },
-  "offline_subtitle": { "message": "Preview how JetPhotos will equalize your photo before uploading." },
-  "offline_dropzone": { "message": "Drop an image here, or click to select" },
-
-  "offline_btn_centering": { "message": "Center" },
-  "offline_btn_horizon":   { "message": "Horizon" },
-  "offline_btn_equalize":  { "message": "Equalize" },
-  "offline_btn_histogram": { "message": "Histogram" },
-  "offline_hist_black": { "message": "Black" },
-  "offline_hist_white": { "message": "White" },
-  "offline_hist_range": { "message": "Range" },
-  "offline_hist_clip":  { "message": "Clip" },
-  "offline_btn_reset":     { "message": "Load another image" },
-  "offline_compress_label":   { "message": "Compress to 1024px" },
-  "offline_compress_tooltip": { "message": "JetPhoto's upload tools renders a compressed version of your uploaded image. Use this option to see the most faithful representation of what the online tools are like." },
-  "offline_fullsize_label":   { "message": "Render at full size" },
-  "offline_fullsize_tooltip": { "message": "Render the image at 100% of its native resolution. If it is larger than the window, the page will scroll." },
-
-  "offline_status_processing":  { "message": "Processing…" },
-  "offline_status_jpeg_only":   { "message": "Only JPEG files are supported." },
-  "offline_status_load_failed": { "message": "Failed to load image." },
-
-  "option_section_features": { "message": "Features" },
-  "option_section_tweaks":   { "message": "Interface Tweaks" },
-
-  "option_fetch_reg_label":       { "message": "Check user photos on auto-fill" },
-  "option_fetch_reg_desc":        { "message": "Checks whether the user has accepted photos with the provided registration." },
-  "option_latest_date_label":     { "message": "Fetch latest photo date" },
-  "option_latest_date_desc":      { "message": "Returns the most recent photo taken date for the provided registration." },
-  "option_manual_date_label":     { "message": "Manual date entry" },
-  "option_manual_date_desc":      { "message": "Allows inputting the photo date as a string (MM/DD/YYYY) instead of being forced to use the date picker." },
-  "option_iata_icao_label":       { "message": "IATA to ICAO autocomplete" },
-  "option_iata_icao_desc":        { "message": "Automatically suggests the ICAO equivalent when an IATA airport code is entered." },
-  "option_gps_icao_label":        { "message": "Airport from photo GPS" },
-  "option_gps_icao_desc":         { "message": "Reads the GPS EXIF data from uploaded photo and matches the nearest airport's ICAO code." },
-  "option_hide_guidelines_label": { "message": "Hide submission guidelines" },
-  "option_hide_guidelines_desc":  { "message": "Hides the submission guidelines text found on the left-hand side of the upload page." },
-  "option_localize_utc_label":    { "message": "Localize UTC timestamp" },
-  "option_localize_utc_desc":     { "message": "Converts UTC timestamps on the page to your local time zone." },
-  "option_show_status_label":     { "message": "Show registration & serial check" },
-  "option_show_status_desc":      { "message": "Shows the registration and serial number check section below the upload button." },
-  "option_launch_offline":        { "message": "Launch offline mode" },
-
-  "about_bmc_prompt":        { "message": "Find this extension helpful?" },
-  "about_section_features":  { "message": "Features" },
-  "about_feature_reg":       { "message": "Registration & date lookup on auto-fill" },
-  "about_feature_date":      { "message": "Manual date text entry" },
-  "about_feature_guidelines":{ "message": "Hide submission guidelines" },
-  "about_feature_iata":      { "message": "Support for automatically swapping a provided IATA airport code for its ICAO equivalent" },
-  "about_feature_gps":       { "message": "Nearest airport from photo GPS coordinates" },
-  "about_feature_offline":   { "message": "Offline tools: centering lines, horizon grid overlay, equalization, histogram preview" },
-
-  "about_section_bugfixes":  { "message": "Bug Fixes" },
-  "about_bugfix_trim":       { "message": "Input fields automatically trimmed of leading/trailing spaces" },
-  "about_bugfix_serial":     { "message": "Serial number preserved when registration has no auto-fill match" },
-  "about_credit_polyfill":   { "message": "Includes" },
-  "about_credit_airports":   { "message": "Airport data from" },
-  "about_bugfix_reg_copy":   { "message": "Registration auto-populated in form when not found during auto-fill" },
-
-  "about_section_changelog":       { "message": "Changelog" },
-  "about_changelog_v11":           { "message": "Version 1.1" },
-  "about_changelog_11_polish":     { "message": "Support for the Polish language" },
-  "about_changelog_v12":           { "message": "Version 1.2" },
-  "about_changelog_12_renditions": { "message": "Support for offline mode renditions at full size, compressed to 1024px (long side) or scaled to fit window" },
-  "about_changelog_v121":          { "message": "Version 1.2.1" },
-  "about_changelog_121_fixes":     { "message": "Minor bug fixes" },
-  "about_changelog_v130":          { "message": "Version 1.3.0" },
-  "about_changelog_130_gps":       { "message": "Support for deriving the airport code from GPS EXIF data, if present in the uploaded image." },
-
-  "content_existing_entry": { "message": "Click here to view your existing submission(s)" },
-  "content_latest_shoot":   { "message": "Latest shoot:" },
-  "content_gps_nearest":    { "message": "Nearest airport from photo GPS:" },
-  "content_serial_number":  { "message": "Serial number" },
-  "content_registration":   { "message": "Registration" }
+  "app_name": {
+    "message": "JetPhotos Helper"
+  },
+  "app_description": {
+    "message": "Improvements to the JetPhotos upload experience."
+  },
+  "app_subtitle": {
+    "message": "Less \"Bad info\" more \"Too much or too little contrast\""
+  },
+  "offline_title": {
+    "message": "JetPhotos Helper: Offline Mode"
+  },
+  "offline_subtitle": {
+    "message": "Preview how JetPhotos will equalize your photo before uploading."
+  },
+  "offline_dropzone": {
+    "message": "Drop an image here, or click to select"
+  },
+  "offline_btn_centering": {
+    "message": "Center"
+  },
+  "offline_btn_horizon": {
+    "message": "Horizon"
+  },
+  "offline_btn_equalize": {
+    "message": "Equalize"
+  },
+  "offline_btn_histogram": {
+    "message": "Histogram"
+  },
+  "offline_hist_black": {
+    "message": "Black"
+  },
+  "offline_hist_white": {
+    "message": "White"
+  },
+  "offline_hist_range": {
+    "message": "Range"
+  },
+  "offline_hist_clip": {
+    "message": "Clip"
+  },
+  "offline_btn_reset": {
+    "message": "Load another image"
+  },
+  "offline_compress_label": {
+    "message": "Compress to 1024px"
+  },
+  "offline_compress_tooltip": {
+    "message": "JetPhoto's upload tools renders a compressed version of your uploaded image. Use this option to see the most faithful representation of what the online tools are like."
+  },
+  "offline_fullsize_label": {
+    "message": "Render at full size"
+  },
+  "offline_fullsize_tooltip": {
+    "message": "Render the image at 100% of its native resolution. If it is larger than the window, the page will scroll."
+  },
+  "offline_status_processing": {
+    "message": "Processing…"
+  },
+  "offline_status_jpeg_only": {
+    "message": "Only JPEG files are supported."
+  },
+  "offline_status_load_failed": {
+    "message": "Failed to load image."
+  },
+  "option_section_features": {
+    "message": "Features"
+  },
+  "option_section_tweaks": {
+    "message": "Interface Tweaks"
+  },
+  "option_fetch_reg_label": {
+    "message": "Check user photos on auto-fill"
+  },
+  "option_fetch_reg_desc": {
+    "message": "Checks whether the user has accepted photos with the provided registration."
+  },
+  "option_latest_date_label": {
+    "message": "Fetch latest photo date"
+  },
+  "option_latest_date_desc": {
+    "message": "Returns the most recent photo taken date for the provided registration."
+  },
+  "option_manual_date_label": {
+    "message": "Manual date entry"
+  },
+  "option_manual_date_desc": {
+    "message": "Allows inputting the photo date as a string (MM/DD/YYYY) instead of being forced to use the date picker."
+  },
+  "option_iata_icao_label": {
+    "message": "IATA to ICAO autocomplete"
+  },
+  "option_iata_icao_desc": {
+    "message": "Automatically suggests the ICAO equivalent when an IATA airport code is entered."
+  },
+  "option_gps_icao_label": {
+    "message": "Airport from photo GPS"
+  },
+  "option_gps_icao_desc": {
+    "message": "Reads the GPS EXIF data from uploaded photo and matches the nearest airport's ICAO code."
+  },
+  "option_localize_utc_label": {
+    "message": "Localize UTC timestamp"
+  },
+  "option_localize_utc_desc": {
+    "message": "Converts UTC timestamps on the page to your local time zone."
+  },
+  "option_launch_offline": {
+    "message": "Launch offline mode"
+  },
+  "about_bmc_prompt": {
+    "message": "Find this extension helpful?"
+  },
+  "about_section_features": {
+    "message": "Features"
+  },
+  "about_feature_reg": {
+    "message": "Registration & date lookup on auto-fill"
+  },
+  "about_feature_date": {
+    "message": "Manual date text entry"
+  },
+  "about_feature_iata": {
+    "message": "Support for automatically swapping a provided IATA airport code for its ICAO equivalent"
+  },
+  "about_feature_gps": {
+    "message": "Nearest airport from photo GPS coordinates"
+  },
+  "about_feature_offline": {
+    "message": "Offline tools: centering lines, horizon grid overlay, equalization, histogram preview"
+  },
+  "about_section_bugfixes": {
+    "message": "Bug Fixes"
+  },
+  "about_bugfix_trim": {
+    "message": "Input fields automatically trimmed of leading/trailing spaces"
+  },
+  "about_bugfix_serial": {
+    "message": "Serial number preserved when registration has no auto-fill match"
+  },
+  "about_credit_polyfill": {
+    "message": "Includes"
+  },
+  "about_credit_airports": {
+    "message": "Airport data from"
+  },
+  "about_section_changelog": {
+    "message": "Changelog"
+  },
+  "about_changelog_v11": {
+    "message": "Version 1.1"
+  },
+  "about_changelog_11_polish": {
+    "message": "Support for the Polish language"
+  },
+  "about_changelog_v12": {
+    "message": "Version 1.2"
+  },
+  "about_changelog_12_renditions": {
+    "message": "Support for offline mode renditions at full size, compressed to 1024px (long side) or scaled to fit window"
+  },
+  "about_changelog_v121": {
+    "message": "Version 1.2.1"
+  },
+  "about_changelog_121_fixes": {
+    "message": "Minor bug fixes"
+  },
+  "about_changelog_v130": {
+    "message": "Version 1.3.0"
+  },
+  "about_changelog_130_gps": {
+    "message": "Support for deriving the airport code from GPS EXIF data, if present in the uploaded image."
+  },
+  "content_existing_entry": {
+    "message": "Click here to view your existing submission(s)"
+  },
+  "content_latest_shoot": {
+    "message": "Latest shoot:"
+  },
+  "content_gps_nearest": {
+    "message": "Nearest airport from photo GPS:"
+  },
+  "content_date_placeholder": {
+    "message": "MM/DD/YYYY"
+  },
+  "content_date_invalid": {
+    "message": "Enter a valid date (MM/DD/YYYY) that the date picker allows."
+  },
+  "popup_theme_light": {
+    "message": "Theme: light"
+  },
+  "popup_theme_dark": {
+    "message": "Theme: dark"
+  },
+  "popup_theme_system": {
+    "message": "Theme: auto (system setting)"
+  },
+  "about_changelog_v200": {
+    "message": "Version 2.0.0"
+  },
+  "about_changelog_200_redesign": {
+    "message": "Updated UI to match the redesigned JetPhotos site, new logo, support for light/dark themes"
+  },
+  "about_changelog_200_retired": {
+    "message": "Retired features the new site now handles itself: hiding the upload guidelines, the registration & serial check, and copying the registration when Auto-Fill finds no match"
+  }
 }

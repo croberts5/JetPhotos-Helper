@@ -10,12 +10,14 @@ function copy(src, dest) {
     fs.copyFileSync(src, dest);
 }
 
-function copyDir(src, dest) {
+// `include` (optional) picks which files to copy, e.g. f => f.endsWith('.png').
+function copyDir(src, dest, include = () => true) {
     fs.mkdirSync(dest, { recursive: true });
     for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
         const s = path.join(src, entry.name);
         const d = path.join(dest, entry.name);
-        entry.isDirectory() ? copyDir(s, d) : fs.copyFileSync(s, d);
+        if (entry.isDirectory()) copyDir(s, d, include);
+        else if (include(entry.name)) fs.copyFileSync(s, d);
     }
 }
 
@@ -26,8 +28,12 @@ function copyStaticAssets() {
     for (const f of ['manifest.json', 'favicon.png', 'airports.json', 'THIRD_PARTY_NOTICES.md']) {
         copy(f, `dist/${f}`);
     }
-    // Extension icons
-    copyDir('icons', 'dist/icons');
+    // Extension icons (PNGs only; icons/icon.svg is the editable source) +
+    // bundled Fira Sans (SIL OFL 1.1, see fonts/OFL.txt)
+    copyDir('icons', 'dist/icons', f => f.endsWith('.png'));
+    copyDir('fonts', 'dist/fonts');
+    // Shared theme (JetPhotos design tokens) used by every extension page
+    copy('src/shared/theme.css', 'dist/shared/theme.css');
     // HTML + CSS files
     copy('src/offline/offline.html', 'dist/offline/offline.html');
     copy('src/offline/offline.css',  'dist/offline/offline.css');

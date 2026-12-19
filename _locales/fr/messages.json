@@ -1,80 +1,209 @@
 {
-  "app_name":        { "message": "JetPhotos Helper" },
-  "app_description": { "message": "Améliorations de l'expérience de téléchargement JetPhotos." },
-  "app_subtitle":    { "message": "Moins \"Mauvaises infos\", plus \"Trop ou pas assez de contraste\"" },
-
-  "offline_title":    { "message": "JetPhotos Helper: Mode hors ligne" },
-  "offline_subtitle": { "message": "Prévisualisez comment JetPhotos égalisera votre photo avant de l'envoyer." },
-  "offline_dropzone": { "message": "Déposez une image ici, ou cliquez pour sélectionner" },
-
-  "offline_btn_centering": { "message": "Centrer" },
-  "offline_btn_horizon":   { "message": "Horizon" },
-  "offline_btn_equalize":  { "message": "Égaliser" },
-  "offline_btn_histogram": { "message": "Histogramme" },
-  "offline_hist_black": { "message": "Noir" },
-  "offline_hist_white": { "message": "Blanc" },
-  "offline_hist_range": { "message": "Plage" },
-  "offline_hist_clip":  { "message": "Écrêtage" },
-  "offline_btn_reset":     { "message": "Charger une autre image" },
-  "offline_compress_label":   { "message": "Compresser à 1024px" },
-  "offline_compress_tooltip": { "message": "Les outils d'envoi de JetPhotos génèrent une version compressée de l'image. Utilisez cette option pour obtenir la représentation la plus fidèle du rendu des outils en ligne." },
-  "offline_fullsize_label":   { "message": "Afficher en taille réelle" },
-  "offline_fullsize_tooltip": { "message": "Affiche l'image à 100% de sa résolution native. Si elle est plus grande que la fenêtre, la page défilera." },
-
-  "offline_status_processing":  { "message": "Traitement en cours…" },
-  "offline_status_jpeg_only":   { "message": "Seuls les fichiers JPEG sont pris en charge." },
-  "offline_status_load_failed": { "message": "Échec du chargement de l'image." },
-
-  "option_section_features": { "message": "Fonctionnalités" },
-  "option_section_tweaks":   { "message": "Ajustements d'interface" },
-
-  "option_fetch_reg_label":       { "message": "Vérifier les photos lors du remplissage automatique" },
-  "option_fetch_reg_desc":        { "message": "Vérifie si l'utilisateur a des photos acceptées avec l'immatriculation fournie." },
-  "option_latest_date_label":     { "message": "Récupérer la date de la dernière photo" },
-  "option_latest_date_desc":      { "message": "Renvoie la date de prise de vue la plus récente pour l'immatriculation fournie." },
-  "option_manual_date_label":     { "message": "Saisie manuelle de la date" },
-  "option_manual_date_desc":      { "message": "Permet d'entrer la date de la photo sous forme de texte (MM/JJ/AAAA) au lieu d'utiliser le sélecteur de date." },
-  "option_iata_icao_label":       { "message": "Autocomplétion IATA vers ICAO" },
-  "option_iata_icao_desc":        { "message": "Suggère automatiquement l'équivalent ICAO lorsqu'un code d'aéroport IATA est saisi." },
-  "option_gps_icao_label":        { "message": "Aéroport depuis le GPS de la photo" },
-  "option_gps_icao_desc":         { "message": "Lit les données EXIF GPS de la photo importée et détermine le code OACI de l'aéroport le plus proche." },
-  "option_hide_guidelines_label": { "message": "Masquer les directives de soumission" },
-  "option_hide_guidelines_desc":  { "message": "Masque le texte des directives de soumission sur le côté gauche de la page d'envoi." },
-  "option_localize_utc_label":    { "message": "Localiser l'horodatage UTC" },
-  "option_localize_utc_desc":     { "message": "Convertit les horodatages UTC de la page dans votre fuseau horaire local." },
-  "option_show_status_label":     { "message": "Afficher la vérification de l'immatriculation et du numéro de série" },
-  "option_show_status_desc":      { "message": "Affiche la section de vérification de l'immatriculation et du numéro de série sous le bouton d'envoi." },
-  "option_launch_offline":        { "message": "Lancer le mode hors ligne" },
-
-  "about_bmc_prompt":        { "message": "Cette extension vous est utile ?" },
-  "about_section_features":  { "message": "Fonctionnalités" },
-  "about_feature_reg":       { "message": "Recherche d'immatriculation et de date à la saisie automatique" },
-  "about_feature_date":      { "message": "Saisie manuelle de la date" },
-  "about_feature_guidelines":{ "message": "Masquer les directives de soumission" },
-  "about_feature_iata":      { "message": "Permet de remplacer automatiquement un code d'aéroport IATA par son équivalent ICAO" },
-  "about_feature_gps":       { "message": "Aéroport le plus proche selon les coordonnées GPS de la photo" },
-  "about_feature_offline":   { "message": "Outils hors ligne : lignes de centrage, grille d'horizon, égalisation, aperçu de l'histogramme" },
-
-  "about_section_bugfixes":  { "message": "Corrections" },
-  "about_bugfix_trim":       { "message": "Espaces superflus supprimés automatiquement dans les champs de saisie" },
-  "about_bugfix_serial":     { "message": "Numéro de série conservé si l'immatriculation est absente de la base d'autocomplétion" },
-  "about_credit_polyfill":   { "message": "Inclut" },
-  "about_credit_airports":   { "message": "Données d'aéroports de" },
-  "about_bugfix_reg_copy":   { "message": "Immatriculation automatiquement remplie dans le formulaire lorsqu'elle n'est pas trouvée lors de l'autocomplétion" },
-
-  "about_section_changelog":       { "message": "Journal des modifications" },
-  "about_changelog_v11":           { "message": "Version 1.1" },
-  "about_changelog_11_polish":     { "message": "Prise en charge de la langue polonaise" },
-  "about_changelog_v12":           { "message": "Version 1.2" },
-  "about_changelog_12_renditions": { "message": "Prise en charge des rendus du mode hors ligne en taille réelle, compressés à 1024px (côté long) ou ajustés à la fenêtre" },
-  "about_changelog_v121":          { "message": "Version 1.2.1" },
-  "about_changelog_121_fixes":     { "message": "Corrections mineures de bugs" },
-  "about_changelog_v130":          { "message": "Version 1.3.0" },
-  "about_changelog_130_gps":       { "message": "Prise en charge de la déduction du code d'aéroport à partir des données EXIF GPS, si elles sont présentes dans l'image importée." },
-
-  "content_existing_entry": { "message": "Cliquez ici pour voir vos soumissions existantes" },
-  "content_latest_shoot":   { "message": "Dernière prise de vue :" },
-  "content_gps_nearest":    { "message": "Aéroport le plus proche selon le GPS de la photo :" },
-  "content_serial_number":  { "message": "Numéro de série" },
-  "content_registration":   { "message": "Immatriculation" }
+  "app_name": {
+    "message": "JetPhotos Helper"
+  },
+  "app_description": {
+    "message": "Améliorations de l'expérience de téléchargement JetPhotos."
+  },
+  "app_subtitle": {
+    "message": "Moins \"Mauvaises infos\", plus \"Trop ou pas assez de contraste\""
+  },
+  "offline_title": {
+    "message": "JetPhotos Helper: Mode hors ligne"
+  },
+  "offline_subtitle": {
+    "message": "Prévisualisez comment JetPhotos égalisera votre photo avant de l'envoyer."
+  },
+  "offline_dropzone": {
+    "message": "Déposez une image ici, ou cliquez pour sélectionner"
+  },
+  "offline_btn_centering": {
+    "message": "Centrer"
+  },
+  "offline_btn_horizon": {
+    "message": "Horizon"
+  },
+  "offline_btn_equalize": {
+    "message": "Égaliser"
+  },
+  "offline_btn_histogram": {
+    "message": "Histogramme"
+  },
+  "offline_hist_black": {
+    "message": "Noir"
+  },
+  "offline_hist_white": {
+    "message": "Blanc"
+  },
+  "offline_hist_range": {
+    "message": "Plage"
+  },
+  "offline_hist_clip": {
+    "message": "Écrêtage"
+  },
+  "offline_btn_reset": {
+    "message": "Charger une autre image"
+  },
+  "offline_compress_label": {
+    "message": "Compresser à 1024px"
+  },
+  "offline_compress_tooltip": {
+    "message": "Les outils d'envoi de JetPhotos génèrent une version compressée de l'image. Utilisez cette option pour obtenir la représentation la plus fidèle du rendu des outils en ligne."
+  },
+  "offline_fullsize_label": {
+    "message": "Afficher en taille réelle"
+  },
+  "offline_fullsize_tooltip": {
+    "message": "Affiche l'image à 100% de sa résolution native. Si elle est plus grande que la fenêtre, la page défilera."
+  },
+  "offline_status_processing": {
+    "message": "Traitement en cours…"
+  },
+  "offline_status_jpeg_only": {
+    "message": "Seuls les fichiers JPEG sont pris en charge."
+  },
+  "offline_status_load_failed": {
+    "message": "Échec du chargement de l'image."
+  },
+  "option_section_features": {
+    "message": "Fonctionnalités"
+  },
+  "option_section_tweaks": {
+    "message": "Ajustements d'interface"
+  },
+  "option_fetch_reg_label": {
+    "message": "Vérifier les photos lors du remplissage automatique"
+  },
+  "option_fetch_reg_desc": {
+    "message": "Vérifie si l'utilisateur a des photos acceptées avec l'immatriculation fournie."
+  },
+  "option_latest_date_label": {
+    "message": "Récupérer la date de la dernière photo"
+  },
+  "option_latest_date_desc": {
+    "message": "Renvoie la date de prise de vue la plus récente pour l'immatriculation fournie."
+  },
+  "option_manual_date_label": {
+    "message": "Saisie manuelle de la date"
+  },
+  "option_manual_date_desc": {
+    "message": "Permet d'entrer la date de la photo sous forme de texte (MM/JJ/AAAA) au lieu d'utiliser le sélecteur de date."
+  },
+  "option_iata_icao_label": {
+    "message": "Autocomplétion IATA vers ICAO"
+  },
+  "option_iata_icao_desc": {
+    "message": "Suggère automatiquement l'équivalent ICAO lorsqu'un code d'aéroport IATA est saisi."
+  },
+  "option_gps_icao_label": {
+    "message": "Aéroport depuis le GPS de la photo"
+  },
+  "option_gps_icao_desc": {
+    "message": "Lit les données EXIF GPS de la photo importée et détermine le code OACI de l'aéroport le plus proche."
+  },
+  "option_localize_utc_label": {
+    "message": "Localiser l'horodatage UTC"
+  },
+  "option_localize_utc_desc": {
+    "message": "Convertit les horodatages UTC de la page dans votre fuseau horaire local."
+  },
+  "option_launch_offline": {
+    "message": "Lancer le mode hors ligne"
+  },
+  "about_bmc_prompt": {
+    "message": "Cette extension vous est utile ?"
+  },
+  "about_section_features": {
+    "message": "Fonctionnalités"
+  },
+  "about_feature_reg": {
+    "message": "Recherche d'immatriculation et de date à la saisie automatique"
+  },
+  "about_feature_date": {
+    "message": "Saisie manuelle de la date"
+  },
+  "about_feature_iata": {
+    "message": "Permet de remplacer automatiquement un code d'aéroport IATA par son équivalent ICAO"
+  },
+  "about_feature_gps": {
+    "message": "Aéroport le plus proche selon les coordonnées GPS de la photo"
+  },
+  "about_feature_offline": {
+    "message": "Outils hors ligne : lignes de centrage, grille d'horizon, égalisation, aperçu de l'histogramme"
+  },
+  "about_section_bugfixes": {
+    "message": "Corrections"
+  },
+  "about_bugfix_trim": {
+    "message": "Espaces superflus supprimés automatiquement dans les champs de saisie"
+  },
+  "about_bugfix_serial": {
+    "message": "Numéro de série conservé si l'immatriculation est absente de la base d'autocomplétion"
+  },
+  "about_credit_polyfill": {
+    "message": "Inclut"
+  },
+  "about_credit_airports": {
+    "message": "Données d'aéroports de"
+  },
+  "about_section_changelog": {
+    "message": "Journal des modifications"
+  },
+  "about_changelog_v11": {
+    "message": "Version 1.1"
+  },
+  "about_changelog_11_polish": {
+    "message": "Prise en charge de la langue polonaise"
+  },
+  "about_changelog_v12": {
+    "message": "Version 1.2"
+  },
+  "about_changelog_12_renditions": {
+    "message": "Prise en charge des rendus du mode hors ligne en taille réelle, compressés à 1024px (côté long) ou ajustés à la fenêtre"
+  },
+  "about_changelog_v121": {
+    "message": "Version 1.2.1"
+  },
+  "about_changelog_121_fixes": {
+    "message": "Corrections mineures de bugs"
+  },
+  "about_changelog_v130": {
+    "message": "Version 1.3.0"
+  },
+  "about_changelog_130_gps": {
+    "message": "Prise en charge de la déduction du code d'aéroport à partir des données EXIF GPS, si elles sont présentes dans l'image importée."
+  },
+  "content_existing_entry": {
+    "message": "Cliquez ici pour voir vos soumissions existantes"
+  },
+  "content_latest_shoot": {
+    "message": "Dernière prise de vue :"
+  },
+  "content_gps_nearest": {
+    "message": "Aéroport le plus proche selon le GPS de la photo :"
+  },
+  "content_date_placeholder": {
+    "message": "MM/JJ/AAAA"
+  },
+  "content_date_invalid": {
+    "message": "Saisissez une date valide (MM/JJ/AAAA) acceptée par le sélecteur de date."
+  },
+  "popup_theme_light": {
+    "message": "Thème : clair"
+  },
+  "popup_theme_dark": {
+    "message": "Thème : sombre"
+  },
+  "popup_theme_system": {
+    "message": "Thème : automatique (réglage du système)"
+  },
+  "about_changelog_v200": {
+    "message": "Version 2.0.0"
+  },
+  "about_changelog_200_redesign": {
+    "message": "Interface mise à jour pour correspondre au nouveau design de JetPhotos, nouveau logo, prise en charge des thèmes clair/sombre"
+  },
+  "about_changelog_200_retired": {
+    "message": "Retrait des fonctions désormais gérées par le nouveau site : masquage des consignes d'envoi, vérification de l'immatriculation et du numéro de série, et copie de l'immatriculation quand Auto-Fill ne trouve rien"
+  }
 }
