@@ -3,16 +3,13 @@
     "message": "JetPhotos Helper"
   },
   "app_description": {
-    "message": "Melhorias na experiência de upload do JetPhotos."
+    "message": "Melhorias para carregar e rever as suas fotos no JetPhotos."
   },
   "app_subtitle": {
     "message": "Menos \"Informação incorreta\", mais \"Contraste excessivo ou insuficiente\""
   },
   "offline_title": {
     "message": "JetPhotos Helper: Modo offline"
-  },
-  "offline_subtitle": {
-    "message": "Pré-visualize como o JetPhotos vai equalizar a sua foto antes de carregar."
   },
   "offline_dropzone": {
     "message": "Arraste uma imagem aqui ou clique para selecionar"
@@ -40,9 +37,6 @@
   },
   "offline_hist_clip": {
     "message": "Recorte"
-  },
-  "offline_btn_reset": {
-    "message": "Carregar outra imagem"
   },
   "offline_compress_label": {
     "message": "Comprimir para 1024px"
@@ -100,6 +94,12 @@
   },
   "option_gps_icao_desc": {
     "message": "Lê os dados EXIF de GPS da foto carregada e encontra o código ICAO do aeroporto mais próximo."
+  },
+  "option_open_offline_label": {
+    "message": "Abrir fotos no modo offline"
+  },
+  "option_open_offline_desc": {
+    "message": "Adiciona às suas fotos em fila e rejeitadas em My Photos um botão que abre a foto em tamanho real no modo offline."
   },
   "option_localize_utc_label": {
     "message": "Converter carimbo de data/hora UTC"
@@ -197,6 +197,12 @@
   "popup_theme_system": {
     "message": "Tema: automático (definição do sistema)"
   },
+  "about_changelog_v210": {
+    "message": "Versão 2.1.0"
+  },
+  "about_changelog_210_queue": {
+    "message": "Abrir as fotos em fila e rejeitadas de My Photos no modo offline, com um novo botão na fila e na pré-visualização da foto (pode ser desativado em Funcionalidades)"
+  },
   "about_changelog_v200": {
     "message": "Versão 2.0.0"
   },
@@ -205,5 +211,17 @@
   },
   "about_changelog_200_retired": {
     "message": "Removidas funções que o novo site já trata: ocultar as diretrizes de envio, a verificação de matrícula e número de série, e copiar a matrícula quando o Auto-Fill não encontra correspondência"
+  },
+  "content_queue_open_offline": {
+    "message": "Abrir no modo offline do JetPhotos Helper"
+  },
+  "offline_status_queue_loading": {
+    "message": "A carregar a foto do JetPhotos…"
+  },
+  "offline_status_queue_failed": {
+    "message": "Não foi possível carregar a foto do JetPhotos. Confirme que tem sessão iniciada e tente novamente."
+  },
+  "offline_status_queue_too_small": {
+    "message": "Só existe uma pequena pré-visualização desta foto, por isso não pode ser analisada aqui."
   }
 }

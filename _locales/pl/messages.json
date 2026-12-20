@@ -3,16 +3,13 @@
     "message": "JetPhotos Helper"
   },
   "app_description": {
-    "message": "Ulepszenia procesu przesyłania zdjęć do JetPhotos."
+    "message": "Ulepszenia przesyłania i sprawdzania Twoich zdjęć w JetPhotos."
   },
   "app_subtitle": {
     "message": "Mniej \"Błędnych informacji\", więcej \"Za dużo lub za mało kontrastu\""
   },
   "offline_title": {
     "message": "JetPhotos Helper: Tryb offline"
-  },
-  "offline_subtitle": {
-    "message": "Zobacz, jak JetPhotos wyrówna Twoje zdjęcie przed przesłaniem."
   },
   "offline_dropzone": {
     "message": "Upuść obraz tutaj lub kliknij, aby wybrać"
@@ -40,9 +37,6 @@
   },
   "offline_hist_clip": {
     "message": "Przycięcie"
-  },
-  "offline_btn_reset": {
-    "message": "Wczytaj inny obraz"
   },
   "offline_compress_label": {
     "message": "Kompresuj do 1024 px"
@@ -100,6 +94,12 @@
   },
   "option_gps_icao_desc": {
     "message": "Odczytuje dane EXIF GPS z przesłanego zdjęcia i dopasowuje kod ICAO najbliższego lotniska."
+  },
+  "option_open_offline_label": {
+    "message": "Otwieraj zdjęcia w trybie offline"
+  },
+  "option_open_offline_desc": {
+    "message": "Dodaje do Twoich zdjęć w kolejce i odrzuconych w My Photos przycisk, który otwiera zdjęcie w pełnym rozmiarze w trybie offline."
   },
   "option_localize_utc_label": {
     "message": "Lokalizuj znaczniki czasu UTC"
@@ -197,6 +197,12 @@
   "popup_theme_system": {
     "message": "Motyw: automatyczny (ustawienie systemu)"
   },
+  "about_changelog_v210": {
+    "message": "Wersja 2.1.0"
+  },
+  "about_changelog_210_queue": {
+    "message": "Otwieranie zdjęć z kolejki i odrzuconych w My Photos w trybie offline za pomocą nowego przycisku w kolejce i w podglądzie zdjęcia (można wyłączyć w sekcji Funkcje)"
+  },
   "about_changelog_v200": {
     "message": "Wersja 2.0.0"
   },
@@ -205,5 +211,17 @@
   },
   "about_changelog_200_retired": {
     "message": "Usunięto funkcje obsługiwane teraz przez nową stronę: ukrywanie wytycznych, sprawdzanie rejestracji i numeru seryjnego oraz kopiowanie rejestracji, gdy Auto-Fill nic nie znajdzie"
+  },
+  "content_queue_open_offline": {
+    "message": "Otwórz w trybie offline JetPhotos Helper"
+  },
+  "offline_status_queue_loading": {
+    "message": "Wczytywanie zdjęcia z JetPhotos…"
+  },
+  "offline_status_queue_failed": {
+    "message": "Nie udało się wczytać zdjęcia z JetPhotos. Sprawdź, czy jesteś zalogowany, i spróbuj ponownie."
+  },
+  "offline_status_queue_too_small": {
+    "message": "Dostępny jest tylko mały podgląd tego zdjęcia, więc nie można go tu sprawdzić."
   }
 }

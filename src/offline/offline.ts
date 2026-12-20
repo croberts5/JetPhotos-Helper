@@ -1,6 +1,7 @@
 import browser from 'webextension-polyfill';
 import { equalizeImageData, loadFileToCanvas, resizeToLongSide } from './equalize';
 import { t, loadLocale, initDomI18n } from '../i18n';
+import { HANDOFF_PREFIX, HANDOFF_MAX_AGE_MS, handoffKey, type Handoff } from '../shared/handoff';
 import { initTheme } from '../shared/theme';
 
 initTheme();
@@ -19,6 +20,7 @@ const resetBtn         = document.getElementById('resetBtn') as HTMLButtonElemen
 const compressCheckbox = document.getElementById('compressCheckbox') as HTMLInputElement;
 const fullSizeCheckbox = document.getElementById('fullSizeCheckbox') as HTMLInputElement;
 const status           = document.getElementById('status') as HTMLSpanElement;
+const dropzoneMessage  = document.getElementById('dropzone-message') as HTMLSpanElement;
 const magnifierCanvas  = document.getElementById('magnifier-canvas') as HTMLCanvasElement;
 
 // Visibility state lives in offline.css; these toggle it.
@@ -35,6 +37,8 @@ let originalCanvas:  HTMLCanvasElement | null = null;
 let equalizedCanvas: HTMLCanvasElement | null = null;
 let displayCanvas:   HTMLCanvasElement | null = null;
 let lastFile:        File | null = null;
+// Rows cropped off lastFile's bottom; kept so reprocessing crops the same way.
+let lastCropBottom = 0;
 let centeringActive  = false;
 let equalizeActive   = false;
 let horizonActive    = false;
@@ -267,19 +271,44 @@ function resetButtonLabels(): void {
     histogramCanvas.classList.remove(VISIBLE_CLASS);
 }
 
-// --- File processing ---
+// --- Messages and the loading state ---
 
-async function processFile(file: File): Promise<void> {
-    if (file.type !== 'image/jpeg') {
-        status.textContent = t('offline_status_jpeg_only');
+// The status line lives under the image, so while no image is shown (the
+// preview area is hidden) messages go in the drop zone instead.
+function showMessage(text: string, isError = false): void {
+    if (previewArea.classList.contains(VISIBLE_CLASS)) {
+        status.textContent = text;
         return;
     }
+    dropzoneMessage.textContent = text;
+    dropzone.classList.toggle('has-error', isError && text !== '');
+}
 
-    status.textContent = t('offline_status_processing');
+function setLoading(loading: boolean, text = ''): void {
+    dropzone.classList.toggle('is-loading', loading);
+    dropzone.setAttribute('aria-busy', String(loading));
+    if (loading) dropzone.classList.remove('has-error');
+    dropzoneMessage.textContent = text;
+}
+
+function isLoading(): boolean {
+    return dropzone.classList.contains('is-loading');
+}
+
+// --- File processing ---
+
+async function processFile(file: File, cropBottom = 0): Promise<boolean> {
+    if (file.type !== 'image/jpeg') {
+        showMessage(t('offline_status_jpeg_only'), true);
+        return false;
+    }
+
+    if (!isLoading()) showMessage(t('offline_status_processing'));
 
     try {
         lastFile = file;
-        const { canvas: raw, ctx: rawCtx } = await loadFileToCanvas(file);
+        lastCropBottom = cropBottom;
+        const { canvas: raw, ctx: rawCtx } = await loadFileToCanvas(file, cropBottom);
         // JetPhotos derives equalization stats from the full-res image even
         // though the equalized output is downsized, so grab them before resizing.
         const fullResData = rawCtx.getImageData(0, 0, raw.width, raw.height);
@@ -306,11 +335,21 @@ async function processFile(file: File): Promise<void> {
         resetButtonLabels();
 
         updateDisplay();
+        // Wait until the image is decoded, so it appears in one go rather
+        // than as an empty frame (and the loading state covers the wait).
+        await displayImg.decode().catch(() => {});
+        setLoading(false);
+        dropzone.classList.remove('has-error');
         previewArea.classList.add(VISIBLE_CLASS);
         dropzone.classList.add(HIDDEN_CLASS);
-        status.textContent        = '';
+        status.textContent = '';
+        // The load event may have fired while the preview was still hidden.
+        fitImage();
+        return true;
     } catch {
-        status.textContent = t('offline_status_load_failed');
+        setLoading(false);
+        showMessage(t('offline_status_load_failed'), true);
+        return false;
     }
 }
 
@@ -437,7 +476,79 @@ displayImg.addEventListener('mouseleave', () => {
     fullSizeCheckbox.checked = (stored[FULLSIZE_KEY] as boolean) ?? fullSizeCheckbox.defaultChecked;
     // The options are mutually exclusive; if storage somehow holds both, compress wins.
     if (compressCheckbox.checked && fullSizeCheckbox.checked) fullSizeCheckbox.checked = false;
+
+    await receiveHandoff();
 })();
+
+// --- Photo handed over from the My Photos queue (see shared/handoff.ts) ---
+
+// How long to wait for the queue page to finish fetching the photo.
+const HANDOFF_TIMEOUT_MS = 30_000;
+
+async function dataUrlToFile(dataUrl: string, name: string): Promise<File> {
+    const blob = await (await fetch(dataUrl)).blob();
+    return new File([blob], name, { type: 'image/jpeg' });
+}
+
+// Drops hand-offs that were never collected (e.g. the tab was closed early).
+async function clearStaleHandoffs(): Promise<void> {
+    const all = await browser.storage.local.get(null);
+    const stale = Object.keys(all).filter(key => {
+        const value = all[key] as Handoff | undefined;
+        return key.startsWith(HANDOFF_PREFIX) && Date.now() - (value?.createdAt ?? 0) > HANDOFF_MAX_AGE_MS;
+    });
+    if (stale.length) await browser.storage.local.remove(stale);
+}
+
+function waitForHandoff(key: string): Promise<Handoff | null> {
+    return new Promise(resolve => {
+        const done = (value: Handoff | null) => {
+            clearTimeout(timer);
+            browser.storage.onChanged.removeListener(onChanged);
+            resolve(value);
+        };
+        const onChanged = (changes: Record<string, browser.Storage.StorageChange>, area: string) => {
+            if (area === 'local' && changes[key]?.newValue) done(changes[key].newValue as Handoff);
+        };
+        const timer = setTimeout(() => done(null), HANDOFF_TIMEOUT_MS);
+        browser.storage.onChanged.addListener(onChanged);
+        // It may already be there if the fetch beat this page's start-up.
+        browser.storage.local.get(key).then(stored => {
+            if (stored[key]) done(stored[key] as Handoff);
+        });
+    });
+}
+
+async function receiveHandoff(): Promise<void> {
+    clearStaleHandoffs().catch(() => {});
+
+    const params = new URLSearchParams(location.search);
+    const id = params.get('handoff');
+    if (!id) return;
+
+    // Drop the parameter so a reload shows the normal empty page.
+    params.delete('handoff');
+    history.replaceState(null, '', location.pathname + (params.size ? `?${params}` : ''));
+
+    const key = handoffKey(id);
+    // Stays up while the queue page fetches the full rendition and until the
+    // processed image is on screen; processFile clears it.
+    setLoading(true, t('offline_status_queue_loading'));
+    const handoff = await waitForHandoff(key);
+    browser.storage.local.remove(key).catch(() => {});
+
+    if (!handoff?.dataUrl) {
+        setLoading(false);
+        showMessage(t(handoff?.error === 'too_small' ? 'offline_status_queue_too_small' : 'offline_status_queue_failed'), true);
+        return;
+    }
+    try {
+        await processFile(await dataUrlToFile(handoff.dataUrl, handoff.name ?? 'queued-photo.jpg'), handoff.cropBottom ?? 0);
+    } catch {
+        setLoading(false);
+        showMessage(t('offline_status_queue_failed'), true);
+    }
+}
 
 // --- Listeners ---
 
@@ -455,7 +566,7 @@ compressCheckbox.addEventListener('change', () => {
         fullSizeCheckbox.checked = false;
     }
     saveToggles();
-    if (lastFile) processFile(lastFile);
+    if (lastFile) processFile(lastFile, lastCropBottom);
 });
 
 fullSizeCheckbox.addEventListener('change', () => {
@@ -465,14 +576,15 @@ fullSizeCheckbox.addEventListener('change', () => {
     if (needReprocess && lastFile) {
         // Unchecking compress changes the rendition, so reprocess; fitImage
         // runs from the image load event afterwards.
-        processFile(lastFile);
+        processFile(lastFile, lastCropBottom);
         return;
     }
     fitImage();
 });
 
-dropzone.addEventListener('click', () => fileInput.click());
+dropzone.addEventListener('click', () => { if (!isLoading()) fileInput.click(); });
 dropzone.addEventListener('keydown', (e) => {
+    if (isLoading()) return;
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
 });
 
@@ -483,12 +595,17 @@ fileInput.addEventListener('change', () => {
 
 dropzone.addEventListener('dragover', (e) => {
     e.preventDefault();
+    if (isLoading()) {
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'none';
+        return;
+    }
     dropzone.classList.add('drag-over');
 });
 dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
 dropzone.addEventListener('drop', (e) => {
     e.preventDefault();
     dropzone.classList.remove('drag-over');
+    if (isLoading()) return;
     const file = e.dataTransfer?.files[0];
     if (file) processFile(file);
 });
@@ -561,6 +678,7 @@ resetBtn.addEventListener('click', () => {
     equalizedCanvas  = null;
     displayCanvas    = null;
     lastFile         = null;
+    lastCropBottom   = 0;
     centeringActive  = false;
     equalizeActive   = false;
     horizonActive    = false;
@@ -575,4 +693,5 @@ resetBtn.addEventListener('click', () => {
     previewArea.classList.remove(VISIBLE_CLASS);
     dropzone.classList.remove(HIDDEN_CLASS);
     status.textContent = '';
+    showMessage('');
 });

@@ -66,14 +66,16 @@ export function resizeToLongSide(canvas: HTMLCanvasElement, maxPx: number): HTML
     return resized;
 }
 
-export function loadFileToCanvas(file: File): Promise<{ canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D }> {
+// cropBottom drops that many pixel rows from the bottom of the image (used
+// for the credit bar JetPhotos adds to queued photos).
+export function loadFileToCanvas(file: File, cropBottom = 0): Promise<{ canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D }> {
     return new Promise((resolve, reject) => {
         const img = new Image();
         const url = URL.createObjectURL(file);
         img.onload = () => {
             const canvas = document.createElement('canvas');
             canvas.width = img.naturalWidth;
-            canvas.height = img.naturalHeight;
+            canvas.height = Math.max(1, img.naturalHeight - Math.max(0, cropBottom));
             const ctx = canvas.getContext('2d')!;
             ctx.drawImage(img, 0, 0);
             URL.revokeObjectURL(url);

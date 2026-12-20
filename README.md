@@ -14,6 +14,9 @@ Each of these is a setting in the popup (all off by default):
 - **Manual date entry** — type the photo date as text (MM/DD/YYYY or YYYY-MM-DD); the extension drives JP's date picker so the form stays in sync, and rejects dates the picker doesn't allow
 - **Localize UTC timestamp** — rewrites `YYYY-MM-DD HH:MM UTC` timestamps in the upload page heading (e.g. the rejected-photo expiry) in your local time
 
+### My Photos (queue and rejected)
+- **Open photos in offline mode** — on My Photos → Queue, each row gets a JetPhotos Helper button in its Actions column (beside Edit watermark and Delete); on the Queue and Rejected tabs, JetPhotos' photo preview gets one beside its close button. Clicking either opens that photo's full rendition (at least 1200px on the long edge) in offline mode in a new tab, with the 19px black credit bar JetPhotos adds to the bottom of these photos cropped off, so offline mode analyses exactly what was uploaded. The thumbnail and the rest of the preview work as before. On by default
+
 ### Popup
 - The settings above, grouped as Features and Interface Tweaks
 - **Theme** button — Auto (follows the OS light/dark setting, the default), Light or Dark, for the popup, About page and offline mode
@@ -51,7 +54,7 @@ jetphotos.com is a Next.js app. Auto-Fill is a React Server Action (`POST /addph
 
 ## Permissions
 
-Only `storage` (for settings). Content scripts run on `https://www.jetphotos.com/*`; the upload-page features activate on `/addphotos`.
+Only `storage` (for settings, and for handing a queued photo to offline mode). Content scripts run on `https://www.jetphotos.com/*`; the upload-page features activate on `/addphotos` and the open-in-offline-mode buttons on `/my-photos?tab=queue` and `?tab=rejected`. Photos are fetched from the same origin with the user's own session (no extra host permissions). `offline/offline.html` is web-accessible to jetphotos.com so those pages can open it.
 
 ## Theming
 
@@ -69,6 +72,7 @@ Only `storage` (for settings). Content scripts run on `https://www.jetphotos.com
 │   ├── options/
 │   │   ├── config.ts       # Popup script — settings, theme button, language picker, storage
 │   │   ├── jp.ts           # Content script — upload page enhancements
+│   │   ├── queue.ts        # Content script — My Photos queue/rejected → offline mode
 │   │   ├── jp-content.css  # Styles for UI injected into jetphotos.com (uses the site's CSS variables)
 │   │   ├── exif.ts         # Minimal EXIF GPS reader (JPEG APP1 → TIFF IFD → GPS sub-IFD)
 │   │   ├── about.ts        # About page script
@@ -76,7 +80,8 @@ Only `storage` (for settings). Content scripts run on `https://www.jetphotos.com
 │   │   └── about.html / about.css  # About page
 │   ├── shared/
 │   │   ├── theme.css       # JetPhotos design tokens + Fira Sans for extension pages
-│   │   └── theme.ts        # Applies the popup's Auto / Light / Dark choice
+│   │   ├── theme.ts        # Applies the popup's Auto / Light / Dark choice
+│   │   └── handoff.ts      # Passes a queued photo from the queue page to offline mode
 │   ├── content.ts          # document_start — injects the page hook
 │   ├── page-hook.js        # Page-world fetch hook (Auto-Fill server action)
 │   ├── i18n.ts             # t(), loadLocale(), initDomI18n()

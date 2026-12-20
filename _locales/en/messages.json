@@ -3,16 +3,13 @@
     "message": "JetPhotos Helper"
   },
   "app_description": {
-    "message": "Improvements to the JetPhotos upload experience."
+    "message": "Improvements to uploading and reviewing your photos on JetPhotos."
   },
   "app_subtitle": {
     "message": "Less \"Bad info\" more \"Too much or too little contrast\""
   },
   "offline_title": {
     "message": "JetPhotos Helper: Offline Mode"
-  },
-  "offline_subtitle": {
-    "message": "Preview how JetPhotos will equalize your photo before uploading."
   },
   "offline_dropzone": {
     "message": "Drop an image here, or click to select"
@@ -40,9 +37,6 @@
   },
   "offline_hist_clip": {
     "message": "Clip"
-  },
-  "offline_btn_reset": {
-    "message": "Load another image"
   },
   "offline_compress_label": {
     "message": "Compress to 1024px"
@@ -100,6 +94,12 @@
   },
   "option_gps_icao_desc": {
     "message": "Reads the GPS EXIF data from uploaded photo and matches the nearest airport's ICAO code."
+  },
+  "option_open_offline_label": {
+    "message": "Open photos in offline mode"
+  },
+  "option_open_offline_desc": {
+    "message": "Adds a button to your queued and rejected photos in My Photos that opens the full-size photo in offline mode."
   },
   "option_localize_utc_label": {
     "message": "Localize UTC timestamp"
@@ -197,6 +197,12 @@
   "popup_theme_system": {
     "message": "Theme: auto (system setting)"
   },
+  "about_changelog_v210": {
+    "message": "Version 2.1.0"
+  },
+  "about_changelog_210_queue": {
+    "message": "Open queued and rejected photos from My Photos in offline mode, from a new button in the queue and in the photo preview (can be turned off in Features)"
+  },
   "about_changelog_v200": {
     "message": "Version 2.0.0"
   },
@@ -205,5 +211,17 @@
   },
   "about_changelog_200_retired": {
     "message": "Retired features the new site now handles itself: hiding the upload guidelines, the registration & serial check, and copying the registration when Auto-Fill finds no match"
+  },
+  "content_queue_open_offline": {
+    "message": "Open in JetPhotos Helper offline mode"
+  },
+  "offline_status_queue_loading": {
+    "message": "Loading photo from JetPhotos…"
+  },
+  "offline_status_queue_failed": {
+    "message": "Couldn't load the photo from JetPhotos. Make sure you're signed in and try again."
+  },
+  "offline_status_queue_too_small": {
+    "message": "Only a small preview of this photo is available, so it can't be inspected here."
   }
 }

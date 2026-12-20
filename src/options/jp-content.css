@@ -85,6 +85,23 @@
   border-color: var(--destructive, #b50f16);
 }
 
+/* My Photos → Queue: the Actions-column button that opens offline mode.
+   It copies the site's button classes, so this only adds the busy cursor. */
+.jph-queue-btn[aria-busy="true"],
+.jph-modal-btn[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* In the site's photo preview: our button copies the close button's classes
+   (right: 0) and sits one button-width (48px) to its left; the title gets
+   room for both buttons. */
+button.jph-modal-btn {
+  right: 48px;
+}
+[role="dialog"] h2:has(~ .jph-modal-btn) {
+  padding-right: 96px;
+}
+
 /* Visibility state, toggled from jp.js instead of writing inline styles.
    !important is load-bearing: it must beat any display rule on the
    element it hides. */

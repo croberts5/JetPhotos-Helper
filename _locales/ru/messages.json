@@ -3,16 +3,13 @@
     "message": "JetPhotos Помощник"
   },
   "app_description": {
-    "message": "Улучшения для загрузки фотографий на JetPhotos."
+    "message": "Улучшения для загрузки и проверки ваших фото на JetPhotos."
   },
   "app_subtitle": {
     "message": "Меньше «Неверная информация», больше «Слишком много или мало контраста»"
   },
   "offline_title": {
     "message": "JetPhotos Helper: Автономный режим"
-  },
-  "offline_subtitle": {
-    "message": "Предварительный просмотр того, как JetPhotos выровняет вашу фотографию перед загрузкой."
   },
   "offline_dropzone": {
     "message": "Перетащите изображение сюда или нажмите для выбора"
@@ -40,9 +37,6 @@
   },
   "offline_hist_clip": {
     "message": "Клиппинг"
-  },
-  "offline_btn_reset": {
-    "message": "Загрузить другое изображение"
   },
   "offline_compress_label": {
     "message": "Сжать до 1024px"
@@ -100,6 +94,12 @@
   },
   "option_gps_icao_desc": {
     "message": "Считывает данные GPS EXIF из загруженной фотографии и подбирает код ИКАО ближайшего аэропорта."
+  },
+  "option_open_offline_label": {
+    "message": "Открывать фото в офлайн-режиме"
+  },
+  "option_open_offline_desc": {
+    "message": "Добавляет к вашим фото в очереди и отклонённым фото в разделе My Photos кнопку, которая открывает фото в полном размере в офлайн-режиме."
   },
   "option_localize_utc_label": {
     "message": "Локализовать метку времени UTC"
@@ -197,6 +197,12 @@
   "popup_theme_system": {
     "message": "Тема: авто (как в системе)"
   },
+  "about_changelog_v210": {
+    "message": "Версия 2.1.0"
+  },
+  "about_changelog_210_queue": {
+    "message": "Открытие фото из очереди и отклонённых фото в My Photos в офлайн-режиме с помощью новой кнопки в очереди и в предпросмотре фото (можно отключить в разделе «Функции»)"
+  },
   "about_changelog_v200": {
     "message": "Версия 2.0.0"
   },
@@ -205,5 +211,17 @@
   },
   "about_changelog_200_retired": {
     "message": "Удалены функции, которые новый сайт выполняет сам: скрытие правил загрузки, проверка регистрации и серийного номера, а также копирование регистрации, если Auto-Fill ничего не нашёл"
+  },
+  "content_queue_open_offline": {
+    "message": "Открыть в офлайн-режиме JetPhotos Helper"
+  },
+  "offline_status_queue_loading": {
+    "message": "Загрузка фото с JetPhotos…"
+  },
+  "offline_status_queue_failed": {
+    "message": "Не удалось загрузить фото с JetPhotos. Убедитесь, что вы вошли в аккаунт, и попробуйте снова."
+  },
+  "offline_status_queue_too_small": {
+    "message": "Для этого фото доступно только маленькое превью, поэтому его нельзя проверить здесь."
   }
 }

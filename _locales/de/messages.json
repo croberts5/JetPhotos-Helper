@@ -3,16 +3,13 @@
     "message": "JetPhotos Helper"
   },
   "app_description": {
-    "message": "Verbesserungen des JetPhotos-Upload-Erlebnisses."
+    "message": "Verbesserungen beim Hochladen und Überprüfen deiner Fotos auf JetPhotos."
   },
   "app_subtitle": {
     "message": "Weniger \"Falsche Angaben\", mehr \"Zu viel oder zu wenig Kontrast\""
   },
   "offline_title": {
     "message": "JetPhotos Helper: Offline-Modus"
-  },
-  "offline_subtitle": {
-    "message": "Vorschau, wie JetPhotos Ihr Foto vor dem Hochladen egalisiert."
   },
   "offline_dropzone": {
     "message": "Bild hier ablegen oder klicken zur Auswahl"
@@ -40,9 +37,6 @@
   },
   "offline_hist_clip": {
     "message": "Clipping"
-  },
-  "offline_btn_reset": {
-    "message": "Anderes Bild laden"
   },
   "offline_compress_label": {
     "message": "Auf 1024px komprimieren"
@@ -100,6 +94,12 @@
   },
   "option_gps_icao_desc": {
     "message": "Liest die GPS-EXIF-Daten des hochgeladenen Fotos und ermittelt den ICAO-Code des nächstgelegenen Flughafens."
+  },
+  "option_open_offline_label": {
+    "message": "Fotos im Offline-Modus öffnen"
+  },
+  "option_open_offline_desc": {
+    "message": "Fügt deinen Fotos in der Warteschlange und abgelehnten Fotos unter „My Photos“ eine Schaltfläche hinzu, die das Foto in voller Größe im Offline-Modus öffnet."
   },
   "option_localize_utc_label": {
     "message": "UTC-Zeitstempel lokalisieren"
@@ -197,6 +197,12 @@
   "popup_theme_system": {
     "message": "Design: automatisch (Systemeinstellung)"
   },
+  "about_changelog_v210": {
+    "message": "Version 2.1.0"
+  },
+  "about_changelog_210_queue": {
+    "message": "Fotos aus der Warteschlange und abgelehnte Fotos unter „My Photos“ im Offline-Modus öffnen, über eine neue Schaltfläche in der Warteschlange und in der Fotovorschau (unter „Funktionen“ abschaltbar)"
+  },
   "about_changelog_v200": {
     "message": "Version 2.0.0"
   },
@@ -205,5 +211,17 @@
   },
   "about_changelog_200_retired": {
     "message": "Funktionen entfernt, die die neue Website selbst übernimmt: Ausblenden der Upload-Richtlinien, Registrierungs- & Seriennummernprüfung und Übernahme der Registrierung, wenn Auto-Fill nichts findet"
+  },
+  "content_queue_open_offline": {
+    "message": "Im Offline-Modus von JetPhotos Helper öffnen"
+  },
+  "offline_status_queue_loading": {
+    "message": "Foto wird von JetPhotos geladen…"
+  },
+  "offline_status_queue_failed": {
+    "message": "Das Foto konnte nicht von JetPhotos geladen werden. Prüfe, ob du angemeldet bist, und versuche es erneut."
+  },
+  "offline_status_queue_too_small": {
+    "message": "Von diesem Foto ist nur eine kleine Vorschau verfügbar, daher kann es hier nicht geprüft werden."
   }
 }

@@ -1,8 +1,10 @@
 import browser from 'webextension-polyfill';
 import { t, loadLocale } from '../i18n';
 import { readGpsFromFile } from './exif';
+import { isMyPhotosPage, mountMyPhotos, unmountMyPhotos, installQueueClickHandler } from './queue';
 
-/* JetPhotos Helper — upload page enhancements.
+/* JetPhotos Helper — upload page enhancements (plus the My Photos queue
+   hook in queue.ts).
 
    jetphotos.com is now a Next.js (React) app. Three consequences shape this
    file:
@@ -70,14 +72,21 @@ async function waitFor<T>(probe: () => T | null | undefined, timeoutMs = 1500): 
 const PREF_KEYS = [
     'fetchExistingReg', 'showLatestDate', 'allowManualDateEntry',
     'iataIcaoAutoComplete', 'gpsToIcao', 'localizeUtcTimestamp',
+    'openInOfflineMode',
 ] as const;
+
+// On until the user unticks them (the popup's checkbox carries `checked`).
+const DEFAULT_ON: ReadonlyArray<typeof PREF_KEYS[number]> = ['openInOfflineMode'];
 
 type Prefs = Record<typeof PREF_KEYS[number], boolean>;
 
 async function getUserPreferences(): Promise<Prefs> {
     const result = await browser.storage.local.get(PREF_KEYS.map(k => `${NAMESPACE}.${k}`));
     const prefs = {} as Prefs;
-    for (const k of PREF_KEYS) prefs[k] = !!result[`${NAMESPACE}.${k}`];
+    for (const k of PREF_KEYS) {
+        const stored = result[`${NAMESPACE}.${k}`] as boolean | undefined;
+        prefs[k] = stored ?? DEFAULT_ON.includes(k);
+    }
     return prefs;
 }
 
@@ -136,6 +145,8 @@ const pageFetch: typeof fetch =
     (globalThis as unknown as { content?: { fetch?: typeof fetch } }).content?.fetch?.bind(
         (globalThis as unknown as { content: object }).content,
     ) ?? fetch;
+
+installQueueClickHandler(pageFetch);
 
 // ---------------------------------------------------------------------------
 // Viewer (logged-in user) id
@@ -703,6 +714,10 @@ function isUploadPage(): boolean {
 // Idempotent: safe to call on every DOM change. Each step re-creates its
 // injected element only if React re-rendered it away.
 function mount(): void {
+    if (isMyPhotosPage()) {
+        if (prefs?.openInOfflineMode) mountMyPhotos();
+        else unmountMyPhotos();
+    }
     if (!prefs || !isUploadPage()) return;
     placeInfoPanel();
     if (prefs.allowManualDateEntry) ensureManualDateInput();

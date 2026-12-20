@@ -3,16 +3,13 @@
     "message": "JetPhotos Yardımcısı"
   },
   "app_description": {
-    "message": "JetPhotos yükleme deneyimini iyileştirmeler."
+    "message": "JetPhotos'ta fotoğraflarınızı yükleme ve gözden geçirme iyileştirmeleri."
   },
   "app_subtitle": {
     "message": "Daha az \"Hatalı bilgi\", daha fazla \"Çok fazla veya çok az kontrast\""
   },
   "offline_title": {
     "message": "JetPhotos Helper: Çevrimdışı Mod"
-  },
-  "offline_subtitle": {
-    "message": "JetPhotos'un fotoğrafınızı yüklemeden önce nasıl eşitleyeceğini önizleyin."
   },
   "offline_dropzone": {
     "message": "Buraya bir görüntü bırakın veya seçmek için tıklayın"
@@ -40,9 +37,6 @@
   },
   "offline_hist_clip": {
     "message": "Kırpma"
-  },
-  "offline_btn_reset": {
-    "message": "Başka bir görüntü yükle"
   },
   "offline_compress_label": {
     "message": "1024px'e sıkıştır"
@@ -100,6 +94,12 @@
   },
   "option_gps_icao_desc": {
     "message": "Yüklenen fotoğrafın GPS EXIF verilerini okur ve en yakın havalimanının ICAO kodunu eşleştirir."
+  },
+  "option_open_offline_label": {
+    "message": "Fotoğrafları çevrimdışı modda aç"
+  },
+  "option_open_offline_desc": {
+    "message": "My Photos'taki sıradaki ve reddedilen fotoğraflarınıza, fotoğrafı tam boyutta çevrimdışı modda açan bir düğme ekler."
   },
   "option_localize_utc_label": {
     "message": "UTC zaman damgasını yerelleştir"
@@ -197,6 +197,12 @@
   "popup_theme_system": {
     "message": "Tema: otomatik (sistem ayarı)"
   },
+  "about_changelog_v210": {
+    "message": "Sürüm 2.1.0"
+  },
+  "about_changelog_210_queue": {
+    "message": "My Photos'taki sıradaki ve reddedilen fotoğrafları, sırada ve fotoğraf önizlemesinde yer alan yeni bir düğmeyle çevrimdışı modda açma (Özellikler'den kapatılabilir)"
+  },
   "about_changelog_v200": {
     "message": "Sürüm 2.0.0"
   },
@@ -205,5 +211,17 @@
   },
   "about_changelog_200_retired": {
     "message": "Yeni sitenin artık kendisi yaptığı özellikler kaldırıldı: yükleme yönergelerini gizleme, tescil ve seri numarası kontrolü ve Auto-Fill eşleşme bulamadığında tescilin kopyalanması"
+  },
+  "content_queue_open_offline": {
+    "message": "JetPhotos Helper çevrimdışı modunda aç"
+  },
+  "offline_status_queue_loading": {
+    "message": "Fotoğraf JetPhotos'tan yükleniyor…"
+  },
+  "offline_status_queue_failed": {
+    "message": "Fotoğraf JetPhotos'tan yüklenemedi. Oturum açtığınızdan emin olup tekrar deneyin."
+  },
+  "offline_status_queue_too_small": {
+    "message": "Bu fotoğrafın yalnızca küçük bir önizlemesi var, bu yüzden burada incelenemiyor."
   }
 }

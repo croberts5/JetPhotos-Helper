@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <title>JetPhotos Helper — Offline Mode</title>
-  <link rel="icon" href="../favicon.png?v=2.0.0" />
+  <link rel="icon" href="../favicon.png?v=2.1.0" />
   <link rel="stylesheet" href="../shared/theme.css" />
   <link rel="stylesheet" href="offline.css" />
 </head>
@@ -24,7 +24,9 @@
   </div>
 
   <div id="dropzone" role="button" tabindex="0" aria-label="Drop an image here, or click to select">
-    <span data-i18n="offline_dropzone">Drop an image here, or click to select</span>
+    <span class="dropzone-spinner" aria-hidden="true"></span>
+    <span id="dropzone-message" role="status" aria-live="polite"></span>
+    <span id="dropzone-label" data-i18n="offline_dropzone">Drop an image here, or click to select</span>
     <input type="file" id="fileInput" accept="image/jpeg,.jpg,.jpeg" class="is-hidden" />
   </div>
 

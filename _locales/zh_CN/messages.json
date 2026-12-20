@@ -3,16 +3,13 @@
     "message": "JetPhotos 助手"
   },
   "app_description": {
-    "message": "改善 JetPhotos 上传体验。"
+    "message": "改善在 JetPhotos 上传和查看照片的体验。"
   },
   "app_subtitle": {
     "message": "减少「信息错误」，更多「对比度过高或过低」"
   },
   "offline_title": {
     "message": "JetPhotos Helper: 离线模式"
-  },
-  "offline_subtitle": {
-    "message": "预览 JetPhotos 在上传前如何均衡化您的照片。"
   },
   "offline_dropzone": {
     "message": "将图片拖放至此处，或点击选择"
@@ -40,9 +37,6 @@
   },
   "offline_hist_clip": {
     "message": "剪切"
-  },
-  "offline_btn_reset": {
-    "message": "加载其他图片"
   },
   "offline_compress_label": {
     "message": "压缩至1024像素"
@@ -100,6 +94,12 @@
   },
   "option_gps_icao_desc": {
     "message": "读取所上传照片的 GPS EXIF 数据，并匹配最近机场的 ICAO 代码。"
+  },
+  "option_open_offline_label": {
+    "message": "在离线模式中打开照片"
+  },
+  "option_open_offline_desc": {
+    "message": "在 My Photos 中为排队中和被拒绝的照片添加一个按钮，可在离线模式中打开全尺寸照片。"
   },
   "option_localize_utc_label": {
     "message": "本地化UTC时间戳"
@@ -197,6 +197,12 @@
   "popup_theme_system": {
     "message": "主题：自动（跟随系统）"
   },
+  "about_changelog_v210": {
+    "message": "版本 2.1.0"
+  },
+  "about_changelog_210_queue": {
+    "message": "可通过队列和照片预览中的新按钮，在离线模式中打开 My Photos 中排队中和被拒绝的照片（可在“功能”中关闭）"
+  },
   "about_changelog_v200": {
     "message": "版本 2.0.0"
   },
@@ -205,5 +211,17 @@
   },
   "about_changelog_200_retired": {
     "message": "移除新网站已自带的功能：隐藏上传指南、注册号和序列号检查，以及自动填充无匹配时复制注册号"
+  },
+  "content_queue_open_offline": {
+    "message": "在 JetPhotos Helper 离线模式中打开"
+  },
+  "offline_status_queue_loading": {
+    "message": "正在从 JetPhotos 加载照片…"
+  },
+  "offline_status_queue_failed": {
+    "message": "无法从 JetPhotos 加载照片。请确认已登录后重试。"
+  },
+  "offline_status_queue_too_small": {
+    "message": "此照片只有小尺寸预览，无法在此检查。"
   }
 }

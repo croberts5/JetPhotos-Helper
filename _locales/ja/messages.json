@@ -3,16 +3,13 @@
     "message": "JetPhotos ヘルパー"
   },
   "app_description": {
-    "message": "JetPhotos のアップロード体験を改善します。"
+    "message": "JetPhotos での写真のアップロードと確認を改善します。"
   },
   "app_subtitle": {
     "message": "「情報が不正確」を減らし、「コントラストが多すぎる、または少なすぎる」を増やす"
   },
   "offline_title": {
     "message": "JetPhotos Helper: オフラインモード"
-  },
-  "offline_subtitle": {
-    "message": "アップロード前に JetPhotos が写真をどのように均等化するかをプレビューします。"
   },
   "offline_dropzone": {
     "message": "ここに画像をドロップするか、クリックして選択してください"
@@ -40,9 +37,6 @@
   },
   "offline_hist_clip": {
     "message": "クリップ"
-  },
-  "offline_btn_reset": {
-    "message": "別の画像を読み込む"
   },
   "offline_compress_label": {
     "message": "1024pxに圧縮する"
@@ -100,6 +94,12 @@
   },
   "option_gps_icao_desc": {
     "message": "アップロードした写真のGPS EXIFデータを読み取り、最寄り空港のICAOコードを照合します。"
+  },
+  "option_open_offline_label": {
+    "message": "写真をオフラインモードで開く"
+  },
+  "option_open_offline_desc": {
+    "message": "My Photos のキュー内および却下された写真に、フルサイズの写真をオフラインモードで開くボタンを追加します。"
   },
   "option_localize_utc_label": {
     "message": "UTCタイムスタンプをローカル時刻に変換"
@@ -197,6 +197,12 @@
   "popup_theme_system": {
     "message": "テーマ：自動（システム設定）"
   },
+  "about_changelog_v210": {
+    "message": "バージョン 2.1.0"
+  },
+  "about_changelog_210_queue": {
+    "message": "My Photos のキュー内および却下された写真を、キューと写真プレビューの新しいボタンからオフラインモードで開けるようになりました（機能で無効にできます）"
+  },
   "about_changelog_v200": {
     "message": "バージョン 2.0.0"
   },
@@ -205,5 +211,17 @@
   },
   "about_changelog_200_retired": {
     "message": "新サイトが標準で対応した機能を廃止：アップロードガイドラインの非表示、登録記号・シリアル番号チェック、Auto-Fill で一致がない場合の登録記号コピー"
+  },
+  "content_queue_open_offline": {
+    "message": "JetPhotos Helper のオフラインモードで開く"
+  },
+  "offline_status_queue_loading": {
+    "message": "JetPhotos から写真を読み込み中…"
+  },
+  "offline_status_queue_failed": {
+    "message": "JetPhotos から写真を読み込めませんでした。ログインしていることを確認して、もう一度お試しください。"
+  },
+  "offline_status_queue_too_small": {
+    "message": "この写真は小さなプレビューしかないため、ここでは確認できません。"
   }
 }

@@ -3,16 +3,13 @@
     "message": "JetPhotos Helper"
   },
   "app_description": {
-    "message": "Améliorations de l'expérience de téléchargement JetPhotos."
+    "message": "Améliorations pour téléverser et vérifier vos photos sur JetPhotos."
   },
   "app_subtitle": {
     "message": "Moins \"Mauvaises infos\", plus \"Trop ou pas assez de contraste\""
   },
   "offline_title": {
     "message": "JetPhotos Helper: Mode hors ligne"
-  },
-  "offline_subtitle": {
-    "message": "Prévisualisez comment JetPhotos égalisera votre photo avant de l'envoyer."
   },
   "offline_dropzone": {
     "message": "Déposez une image ici, ou cliquez pour sélectionner"
@@ -40,9 +37,6 @@
   },
   "offline_hist_clip": {
     "message": "Écrêtage"
-  },
-  "offline_btn_reset": {
-    "message": "Charger une autre image"
   },
   "offline_compress_label": {
     "message": "Compresser à 1024px"
@@ -100,6 +94,12 @@
   },
   "option_gps_icao_desc": {
     "message": "Lit les données EXIF GPS de la photo importée et détermine le code OACI de l'aéroport le plus proche."
+  },
+  "option_open_offline_label": {
+    "message": "Ouvrir les photos en mode hors ligne"
+  },
+  "option_open_offline_desc": {
+    "message": "Ajoute un bouton à vos photos en file d'attente et refusées dans My Photos, qui ouvre la photo en taille réelle en mode hors ligne."
   },
   "option_localize_utc_label": {
     "message": "Localiser l'horodatage UTC"
@@ -197,6 +197,12 @@
   "popup_theme_system": {
     "message": "Thème : automatique (réglage du système)"
   },
+  "about_changelog_v210": {
+    "message": "Version 2.1.0"
+  },
+  "about_changelog_210_queue": {
+    "message": "Ouvrir les photos en file d'attente et refusées de My Photos dans le mode hors ligne, grâce à un nouveau bouton dans la file d'attente et dans l'aperçu de la photo (désactivable dans Fonctionnalités)"
+  },
   "about_changelog_v200": {
     "message": "Version 2.0.0"
   },
@@ -205,5 +211,17 @@
   },
   "about_changelog_200_retired": {
     "message": "Retrait des fonctions désormais gérées par le nouveau site : masquage des consignes d'envoi, vérification de l'immatriculation et du numéro de série, et copie de l'immatriculation quand Auto-Fill ne trouve rien"
+  },
+  "content_queue_open_offline": {
+    "message": "Ouvrir dans le mode hors ligne de JetPhotos Helper"
+  },
+  "offline_status_queue_loading": {
+    "message": "Chargement de la photo depuis JetPhotos…"
+  },
+  "offline_status_queue_failed": {
+    "message": "Impossible de charger la photo depuis JetPhotos. Vérifiez que vous êtes connecté et réessayez."
+  },
+  "offline_status_queue_too_small": {
+    "message": "Seul un petit aperçu de cette photo est disponible ; elle ne peut pas être examinée ici."
   }
 }

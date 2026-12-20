@@ -105,6 +105,36 @@ h1.jp-heading { font-size: 16px; margin: 0 0 14px; }
 }
 #dropzone:hover { border-color: var(--link); color: var(--link); }
 
+/* Drop zone content: an optional message (loading or error) above the
+   normal "drop an image" label. */
+#dropzone { flex-direction: column; gap: 12px; }
+#dropzone-message:empty { display: none; }
+#dropzone.has-error #dropzone-message { color: var(--destructive); max-width: 46ch; }
+
+/* Loading a photo opened from the JetPhotos queue: spinner + message, and
+   the drop zone stops accepting clicks and drops until the image is shown. */
+.dropzone-spinner { display: none; }
+#dropzone.is-loading {
+  cursor: progress;
+  border-style: solid;
+  border-color: var(--border-medium);
+  color: var(--muted-foreground);
+}
+#dropzone.is-loading .dropzone-spinner {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--border-medium);
+  border-top-color: var(--link);
+  animation: dropzone-spin 0.8s linear infinite;
+}
+#dropzone.is-loading #dropzone-label { display: none; }
+@keyframes dropzone-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #dropzone.is-loading .dropzone-spinner { animation-duration: 2.4s; }
+}
+
 #preview-area {
   display: none;
   margin-top: 28px;
