@@ -85,11 +85,11 @@
   border-color: var(--destructive, #b50f16);
 }
 
-/* My Photos → Queue: the Actions-column button that opens offline mode.
-   It copies the site's button classes, so this only adds the busy cursor. */
-.jph-queue-btn[aria-busy="true"],
+/* My Photos → Queue / Rejected: the photo-preview button that opens offline
+   mode. It copies the close button's classes; this adds the busy state. */
 .jph-modal-btn[aria-busy="true"] {
   cursor: progress;
+  opacity: 0.5;
 }
 
 /* In the site's photo preview: our button copies the close button's classes

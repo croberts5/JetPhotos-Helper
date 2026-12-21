@@ -75,18 +75,12 @@ const PREF_KEYS = [
     'openInOfflineMode',
 ] as const;
 
-// On until the user unticks them (the popup's checkbox carries `checked`).
-const DEFAULT_ON: ReadonlyArray<typeof PREF_KEYS[number]> = ['openInOfflineMode'];
-
 type Prefs = Record<typeof PREF_KEYS[number], boolean>;
 
 async function getUserPreferences(): Promise<Prefs> {
     const result = await browser.storage.local.get(PREF_KEYS.map(k => `${NAMESPACE}.${k}`));
     const prefs = {} as Prefs;
-    for (const k of PREF_KEYS) {
-        const stored = result[`${NAMESPACE}.${k}`] as boolean | undefined;
-        prefs[k] = stored ?? DEFAULT_ON.includes(k);
-    }
+    for (const k of PREF_KEYS) prefs[k] = !!result[`${NAMESPACE}.${k}`];
     return prefs;
 }
 

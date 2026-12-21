@@ -15,7 +15,7 @@ Each of these is a setting in the popup (all off by default):
 - **Localize UTC timestamp** — rewrites `YYYY-MM-DD HH:MM UTC` timestamps in the upload page heading (e.g. the rejected-photo expiry) in your local time
 
 ### My Photos (queue and rejected)
-- **Open photos in offline mode** — on My Photos → Queue, each row gets a JetPhotos Helper button in its Actions column (beside Edit watermark and Delete); on the Queue and Rejected tabs, JetPhotos' photo preview gets one beside its close button. Clicking either opens that photo's full rendition (at least 1200px on the long edge) in offline mode in a new tab, with the 19px black credit bar JetPhotos adds to the bottom of these photos cropped off, so offline mode analyses exactly what was uploaded. The thumbnail and the rest of the preview work as before. On by default
+- **Open photos in offline mode** — on My Photos → Queue and Rejected, JetPhotos' photo preview gets a JetPhotos Helper button beside its close button. Clicking it opens that photo's full rendition (at least 1200px on the long edge) in offline mode in a new tab, with the 19px black credit bar JetPhotos adds to the bottom of these photos cropped off, so offline mode analyses exactly what was uploaded. JetPhotos' own Screening tools now cover much of this, so it's off by default; turn it on in the popup's Features
 
 ### Popup
 - The settings above, grouped as Features and Interface Tweaks
@@ -54,7 +54,7 @@ jetphotos.com is a Next.js app. Auto-Fill is a React Server Action (`POST /addph
 
 ## Permissions
 
-Only `storage` (for settings, and for handing a queued photo to offline mode). Content scripts run on `https://www.jetphotos.com/*`; the upload-page features activate on `/addphotos` and the open-in-offline-mode buttons on `/my-photos?tab=queue` and `?tab=rejected`. Photos are fetched from the same origin with the user's own session (no extra host permissions). `offline/offline.html` is web-accessible to jetphotos.com so those pages can open it.
+Only `storage` (for settings, and for handing a queued photo to offline mode). Content scripts run on `https://www.jetphotos.com/*`; the upload-page features activate on `/addphotos` and the open-in-offline-mode buttons on `/my-photos/queue` and `/my-photos/rejected`. Photos are fetched from the same origin with the user's own session (no extra host permissions). `offline/offline.html` is web-accessible to jetphotos.com so those pages can open it.
 
 ## Theming
 

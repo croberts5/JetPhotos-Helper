@@ -99,7 +99,7 @@
     "message": "在离线模式中打开照片"
   },
   "option_open_offline_desc": {
-    "message": "在 My Photos 中为排队中和被拒绝的照片添加一个按钮，可在离线模式中打开全尺寸照片。"
+    "message": "在 My Photos 的照片预览中添加一个按钮，可在离线模式中打开全尺寸的排队中/被拒绝照片。"
   },
   "option_localize_utc_label": {
     "message": "本地化UTC时间戳"
@@ -197,11 +197,11 @@
   "popup_theme_system": {
     "message": "主题：自动（跟随系统）"
   },
-  "about_changelog_v210": {
-    "message": "版本 2.1.0"
+  "about_changelog_v211": {
+    "message": "版本 2.1.1"
   },
-  "about_changelog_210_queue": {
-    "message": "可通过队列和照片预览中的新按钮，在离线模式中打开 My Photos 中排队中和被拒绝的照片（可在“功能”中关闭）"
+  "about_changelog_211_offline": {
+    "message": "由于 JetPhotos 已在 My Photos 队列中加入自己的审核工具，已移除队列中的“在离线模式中打开”按钮。查看排队中或被拒绝的照片时，仍可通过照片预览标题栏中的按钮使用（可在“功能”中开启）"
   },
   "about_changelog_v200": {
     "message": "版本 2.0.0"
